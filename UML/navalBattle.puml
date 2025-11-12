@@ -1,5 +1,6 @@
 @startuml
 'https://plantuml.com/class-diagram
+skinparam linetype ortho
 package navalBattle
 {
     package model
@@ -22,7 +23,8 @@ package navalBattle
         {
             class Grid
             {
-                -_map : Integer[][]
+                -_length : Integer
+                -_width : Integer
             }
             class GridIsland extends Grid
             {
@@ -31,6 +33,7 @@ package navalBattle
         }
         abstract class Obstacle
         {
+            -_length : Integer
         }
         ' obstacle o--->"1\n_pos"Position : > has a position
         Obstacle o-->"1\n_type"ObstacleType : > is
@@ -46,7 +49,6 @@ package navalBattle
             }
             class Ship extends navalBattle.model.Obstacle
             {
-                -_length : Integer
                 ' -_width : Integer
                 -_direction : Integer
                 -_hit : Integer[]
@@ -86,13 +88,6 @@ package navalBattle
             {
             }
         }
-    }
-    package view
-    {
-
-    }
-    package controller
-    {
         package player
         {
             abstract class Player
@@ -106,6 +101,21 @@ package navalBattle
             {
             }
         }
+    }
+    package view
+    {
+
+    }
+    package controller
+    {
+        class GameControllerClassic
+        {
+        }
+        class GameControllerIsland
+        {
+        }
+        GameControllerClassic o-->"2\n_player" navalBattle.model.player.Player : > manage
+        GameControllerIsland o-->"2\n_player" navalBattle.model.player.Player : > manage
     }
 }
 @enduml
