@@ -1,0 +1,111 @@
+@startuml
+'https://plantuml.com/class-diagram
+package navalBattle
+{
+    package model
+    {
+        Enum ObstacleType
+        {
+            SHIP
+            TRAP
+            EARTH
+        }
+        class Position
+        {
+            -_x : Integer
+            -_y : Integer
+            +<<create>>Position(x : Integer, y : Integer)
+            +isSame(pos : Position)
+            +{static}getRandPos(maxX : Integer, maxY : Integer) : Position
+        }
+        package grid
+        {
+            class Grid
+            {
+                -_map : Integer[][]
+            }
+            class GridIsland extends Grid
+            {
+            }
+            Grid o-->"*\n-_posObstacle" navalBattle.model.Position : > have
+        }
+        abstract class Obstacle
+        {
+        }
+        ' obstacle o--->"1\n_pos"Position : > has a position
+        Obstacle o-->"1\n_type"ObstacleType : > is
+        package ship
+        {
+            Enum ShipType
+            {
+                AIRCRAFTCARRIER
+                CRUISER
+                DESTROYER
+                SUBMARINE
+                TORPEDO
+            }
+            class Ship extends navalBattle.model.Obstacle
+            {
+                -_length : Integer
+                ' -_width : Integer
+                -_direction : Integer
+                -_hit : Integer[]
+            }
+            Ship o-> "1\n _type" ShipType : > is
+        }
+        class Earth extends navalBattle.model.Obstacle
+        {
+            -_search : Boolean
+        }
+        Earth o--->"0-1\n-_weapon" weapons.Weapon : > can hide weapon
+        package weapons
+        {
+            abstract class Weapon
+            {
+                -_damage : Integer
+            }
+            class Torpedo extends Weapon
+            {
+            }
+            class Bomb extends Weapon
+            {
+            }
+            class Sonar extends Weapon
+            {
+            }
+        }
+        package traps
+        {
+            abstract class Trap extends navalBattle.model.Obstacle
+            {
+            }
+            class BlackHole extends Trap
+            {
+            }
+            class Tornado extends Trap
+            {
+            }
+        }
+    }
+    package view
+    {
+
+    }
+    package controller
+    {
+        package player
+        {
+            abstract class Player
+            {
+            }
+            Player o--->"*\n_weapon" navalBattle.model.weapons.Weapon : > have
+            class Human extends Player
+            {
+            }
+            class Computer extends Player
+            {
+            }
+        }
+    }
+}
+@enduml
