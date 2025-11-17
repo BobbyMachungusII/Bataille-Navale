@@ -1,4 +1,4 @@
-package navalBattle.controller.player;
+package navalBattle.model.players;
 
 import navalBattle.model.weapons.Weapon;
 

@@ -25,17 +25,23 @@ package navalBattle
             {
                 -_length : Integer
                 -_width : Integer
+                +<<create>> Grid(length : Integer, width : Integer)
+                +addObs(obs : Obstacle, pos : Position)
+                +hit(pos : Position) : Boolean
+                +shearch(pos : Position) : Integer
+                +dig(pos : Position) : Tool
             }
             class GridIsland extends Grid
             {
             }
             Grid o-->"*\n-_posObstacle" navalBattle.model.Position : > have
+            Grid o-->"*\n-_posHit" navalBattle.model.Position : > already hit
         }
         abstract class Obstacle
         {
             -_length : Integer
+            -_width : Integer
         }
-        ' obstacle o--->"1\n_pos"Position : > has a position
         Obstacle o-->"1\n_type"ObstacleType : > is
         package ship
         {
@@ -49,9 +55,11 @@ package navalBattle
             }
             class Ship extends navalBattle.model.Obstacle
             {
-                ' -_width : Integer
                 -_direction : Integer
-                -_hit : Integer[]
+                -_hit : Boolean[]
+                +<<create>> Ship(shipT : ShipType, length : Integer, direction : Integer)
+                +hit(pos : Integer) : Boolean
+                +isDead() : Boolean
             }
             Ship o-> "1\n _type" ShipType : > is
         }
@@ -59,22 +67,23 @@ package navalBattle
         {
             -_search : Boolean
         }
-        Earth o--->"0-1\n-_weapon" weapons.Weapon : > can hide weapon
-        package weapons
+        Earth o--->"0-1\n-_tool" tools.Tool : > can hide tool
+        package tools
         {
-            abstract class Weapon
+            Interface Tool
             {
-                -_damage : Integer
+                +target(grid : Grid, pos : Position)
             }
-            class Torpedo extends Weapon
-            {
-            }
-            class Bomb extends Weapon
+            class Torpedo implements Tool
             {
             }
-            class Sonar extends Weapon
+            class Bomb implements Tool
             {
             }
+            class Sonar implements Tool
+            {
+            }
+            class Shovel implements Tool
         }
         package traps
         {
@@ -92,14 +101,31 @@ package navalBattle
         {
             abstract class Player
             {
+                useTool(target : Grid, pos : Position)
+                setTool(tool : Tool) : Boolean
             }
-            Player o--->"*\n_weapon" navalBattle.model.weapons.Weapon : > have
+            Player o--->"*\n_tools" navalBattle.model.tools.Tool : > have
+            Player o--->"1\n_currentTool" navalBattle.model.tools.Tool : > use
+            Player o-->"1\n_grid"  navalBattle.model.grid.Grid : > have
             class Human extends Player
             {
             }
             class Computer extends Player
             {
             }
+            package iaStrategy
+            {
+                Interface Strategy
+                {
+                }
+                class RandStrat implements Strategy
+                {
+                }
+                class SmartStrat implements Strategy
+                {
+                }
+            }
+            Computer o-->"1\n_strategy" navalBattle.model.player.iaStrategy.Strategy : > applies
         }
     }
     package view
