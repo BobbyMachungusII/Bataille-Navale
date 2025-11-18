@@ -1,12 +1,100 @@
 package navalBattle.model.grid;
 
 import navalBattle.model.Obstacle;
+import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
+import navalBattle.model.ship.Ship;
 
-import java.util.Dictionary;
+import java.util.*;
+import java.util.function.BiFunction;
 
-public class Grid {
+public class Grid
+{
     private int _length;
     private int _width;
-    private Dictionary<Position, Obstacle> _posObstacle;
+    private Hashtable<Position, Obstacle> _posObstacle;
+    private ArrayList<Position> _posHit;
+
+    public Grid(int length, int width) {
+        this._length = length;
+        this._width = width;
+        this._posObstacle = new Hashtable<>();
+        this._posHit = new ArrayList<>();
+    }
+
+    public boolean addObs(Obstacle obs, Position pos) {
+        int length = obs.getLength();
+        int width = obs.getWidth();
+
+        int dir = obs.getDirection();
+
+        List<Position> toOccupy = new ArrayList<>();
+
+        // Fonction utilitaire compacte pour calculer la case selon la direction
+        BiFunction<Integer, Integer, Position> rotated = (dx, dy) -> {
+            int x = pos.getX();
+            int y = pos.getY();
+
+            return switch (dir % 4) {
+                case 0 -> new Position(x + dx, y - dy);        // haut
+                case 1 -> new Position(x + dy, y + dx);        // droite
+                case 2 -> new Position(x + dx, y + dy);        // bas
+                case 3 -> new Position(x - dy, y + dx);        // gauche
+                default -> pos;
+            };
+        };
+        for (int dx = 0; dx < width; dx++) {
+            for (int dy = 0; dy < length; dy++) {
+
+                Position p = rotated.apply(dx, dy);
+
+                // Vérification via fit()
+                if (!fit(p)) {
+                    throw new IllegalArgumentException("Obstacle hors-grille : " + p);
+                }
+
+                // Vérification collision
+                if (_posObstacle.containsKey(p)) {
+                    throw new IllegalStateException("Case déjà occupée : " + p);
+                }
+
+                toOccupy.add(p);
+            }
+        }
+        // Ajout final
+        for (Position p : toOccupy) {
+            _posObstacle.put(p, obs);
+        }
+        return true;
+    }
+    public boolean fit(Position pos)
+    {
+        int x = pos.getX();
+        int y = pos.getY();
+        return x > 0 && y > 0 && x <= this._length && y <= this._width;
+    }
+    public boolean hit(Position pos)
+    {
+        if(this._posHit.contains(pos))
+        {
+            return false;
+        }
+        else {
+            if (this._posObstacle.containsKey(pos))
+            {
+                Obstacle obs = this._posObstacle.get(pos);
+                switch (obs.getObsType())
+                {
+                    case SHIP -> ((Ship)obs).hit();
+                    case EARTH -> {
+                        return false;
+                    }
+                   // case TRAP -> ((Trap)obs)obs.
+                    default -> throw new IllegalStateException("obstacle inconnu ");
+                }
+                return true;
+            }
+            return false;
+        }
+    }
 }

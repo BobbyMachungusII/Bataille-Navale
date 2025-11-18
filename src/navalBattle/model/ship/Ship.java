@@ -5,46 +5,25 @@ import navalBattle.model.ObstacleType;
 
 public class Ship extends Obstacle {
     private ShipType _shipType;
-    private int _length;
-    //private int _width;
-    private int _direction;
-    private boolean[] _hit;
-    public Ship(ShipType shipT, int length, int direction)
+    private int _pv;
+    public Ship(ShipType shipT, int length,int witdh, int direction)
     {
-        super(ObstacleType.SHIP);
+        super(ObstacleType.SHIP, length, witdh, direction);
         this._shipType = shipT;
-        this._length = length;
-        this._direction = direction;
-        this._hit = new boolean[_length];
-        for(int i =0 ; i<_length; i++)
-        {
-            this._hit[i] = false;
-        }
+        _pv = _length*_width;
+
     }
-    public boolean hit(int pos)
+    public boolean hit()
     {
-        _hit[pos] = true;
+        _pv--;
         return isDead();
     }
     public boolean isDead()
     {
-        for (boolean b : this._hit) {
-            if (!b) {
-                return false;
-            }
-        }
-        return true;
+        return _pv==0;
     }
     public ShipType getShipType()
     {
         return this._shipType;
-    }
-    public int getLength()
-    {
-        return this._length;
-    }
-    public int getDirection()
-    {
-        return this._direction;
     }
 }

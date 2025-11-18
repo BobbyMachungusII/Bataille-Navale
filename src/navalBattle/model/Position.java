@@ -14,6 +14,14 @@ public class Position {
     {
         return this._x == pos._x && this._y == pos._y;
     }
+    public int getX()
+    {
+        return this._x;
+    }
+    public int getY()
+    {
+        return this._y;
+    }
     public static Position getRandPos(int maxX, int maxY)
     {
         Random r = new Random();

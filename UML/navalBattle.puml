@@ -41,6 +41,7 @@ package navalBattle
         {
             -_length : Integer
             -_width : Integer
+            -_direction : Integer
         }
         Obstacle o-->"1\n_type"ObstacleType : > is
         package ship
@@ -55,8 +56,7 @@ package navalBattle
             }
             class Ship extends navalBattle.model.Obstacle
             {
-                -_direction : Integer
-                -_hit : Boolean[]
+                -_pv : Integer
                 +<<create>> Ship(shipT : ShipType, length : Integer, direction : Integer)
                 +hit(pos : Integer) : Boolean
                 +isDead() : Boolean
