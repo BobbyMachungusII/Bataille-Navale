@@ -115,17 +115,17 @@ package navalBattle
             }
             package iaStrategy
             {
-                Interface Strategy
+                Interface IaStrategy
                 {
                 }
-                class RandStrat implements Strategy
+                class RandStrat implements IaStrategy
                 {
                 }
-                class SmartStrat implements Strategy
+                class SmartStrat implements IaStrategy
                 {
                 }
             }
-            Computer o-->"1\n_strategy" navalBattle.model.player.iaStrategy.Strategy : > applies
+            Computer o-->"1\n_strategy" navalBattle.model.player.iaStrategy.IaStrategy : > applies
         }
     }
     package view

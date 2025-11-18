@@ -75,26 +75,20 @@ public class Grid
     }
     public boolean hit(Position pos)
     {
-        if(this._posHit.contains(pos))
-        {
-            return false;
-        }
-        else {
-            if (this._posObstacle.containsKey(pos))
-            {
+        if (!this._posHit.contains(pos)) {
+            if (this._posObstacle.containsKey(pos)) {
                 Obstacle obs = this._posObstacle.get(pos);
-                switch (obs.getObsType())
-                {
-                    case SHIP -> ((Ship)obs).hit();
+                switch (obs.getObsType()) {
+                    case SHIP -> ((Ship) obs).hit();
                     case EARTH -> {
                         return false;
                     }
-                   // case TRAP -> ((Trap)obs)obs.
+                    // case TRAP -> ((Trap)obs)obs.
                     default -> throw new IllegalStateException("obstacle inconnu ");
                 }
                 return true;
             }
-            return false;
         }
+        return false;
     }
 }
