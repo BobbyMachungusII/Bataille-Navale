@@ -29,7 +29,7 @@ package navalBattle
                 +<<create>> Grid(length : Integer, width : Integer)
                 +addObs(obs : Obstacle, pos : Position)
                 +hit(pos : Position) : Boolean
-                +shearch(pos : Position) : Integer
+                +search(pos : Position) : Integer
                 +dig(pos : Position) : Tool
             }
             class GridIsland extends Grid
@@ -40,11 +40,10 @@ package navalBattle
         }
         abstract class Obstacle
         {
-            -_length : Integer
-            -_width : Integer
-            -_direction : Integer
+            +<<create>> Obstacle(buildStart : Position, buildEnd : Position)
         }
         Obstacle o-->"1\n_type"ObstacleType : > is
+        Obstacle o-->"1\n_area"Position : > exists in
         package ship
         {
             Enum ShipType
@@ -66,7 +65,8 @@ package navalBattle
         }
         class Earth extends navalBattle.model.Obstacle
         {
-            -_search : Boolean
+                +<<create>> Earth(tool: Tool)
+                +retrieveTool(): Tool
         }
         Earth o--->"0-1\n-_tool" tools.Tool : > can hide tool
         package tools
