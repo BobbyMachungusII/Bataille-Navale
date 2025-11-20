@@ -1,9 +1,11 @@
 package navalBattle.model.grid;
 
+import navalBattle.model.Earth;
 import navalBattle.model.Obstacle;
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.ship.Ship;
+import navalBattle.model.tools.Tool;
 
 import java.util.*;
 import java.util.function.BiFunction;
@@ -22,11 +24,9 @@ public class Grid
         this._posHit = new ArrayList<>();
     }
 
-    public boolean addObs(Obstacle obs, Position pos) {
+    public boolean addObs(Obstacle obs, Position pos, int dir) {
         int length = obs.getLength();
         int width = obs.getWidth();
-
-        int dir = obs.getDirection();
 
         List<Position> toOccupy = new ArrayList<>();
 
@@ -73,7 +73,7 @@ public class Grid
         int y = pos.getY();
         return x > 0 && y > 0 && x <= this._length && y <= this._width;
     }
-    public boolean hit(Position pos)
+    public void hit(Position pos)
     {
         if (!this._posHit.contains(pos)) {
             if (this._posObstacle.containsKey(pos)) {
@@ -81,14 +81,27 @@ public class Grid
                 switch (obs.getObsType()) {
                     case SHIP -> ((Ship) obs).hit();
                     case EARTH -> {
-                        return false;
                     }
                     // case TRAP -> ((Trap)obs)obs.
                     default -> throw new IllegalStateException("obstacle inconnu ");
                 }
-                return true;
             }
         }
-        return false;
+    }
+    public Tool dig(Position pos)
+    {
+        if(this._posObstacle.get(pos).getObsType() == ObstacleType.EARTH)
+        {
+            return ((Earth)_posObstacle.get(pos)).getTool();
+        }
+        return null;
+    }
+    public ObstacleType getTypeObsPos(Position p)
+    {
+        if(this._posObstacle.containsKey(p))
+        {
+            return this._posObstacle.get(p).getObsType();
+        }
+        return ObstacleType.WATER;
     }
 }

@@ -10,6 +10,7 @@ package navalBattle
             SHIP
             TRAP
             EARTH
+            WATER
         }
         class Position
         {
@@ -83,7 +84,7 @@ package navalBattle
             class Sonar implements Tool
             {
             }
-            class Shovel implements Tool
+            'class Shovel implements Tool
         }
         package traps
         {

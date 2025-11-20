@@ -1,11 +1,11 @@
-package navalBattle.model.weapons;
+package navalBattle.model.tools;
 
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 
-public class Sonar implements Tool {
+public class Torpedo implements Tool {
     @Override
     public void target(Grid grid, Position pos) {
-
+        grid.hit(pos);
     }
 }

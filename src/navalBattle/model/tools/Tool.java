@@ -1,4 +1,4 @@
-package navalBattle.model.weapons;
+package navalBattle.model.tools;
 
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
