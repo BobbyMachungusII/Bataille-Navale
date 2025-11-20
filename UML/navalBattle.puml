@@ -102,8 +102,9 @@ package navalBattle
         {
             abstract class Player
             {
-                useTool(target : Grid, pos : Position)
-                setTool(tool : Tool) : Boolean
+                +useTool(target : Grid, pos : Position)
+                +setTool(tool : Tool) : Boolean
+                +addTool(tool : Tool)
             }
             Player o--->"*\n_tools" navalBattle.model.tools.Tool : > have
             Player o--->"1\n_currentTool" navalBattle.model.tools.Tool : > use
