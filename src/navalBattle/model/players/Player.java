@@ -1,5 +1,6 @@
 package navalBattle.model.players;
 
+import navalBattle.model.Earth;
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
@@ -11,19 +12,23 @@ import navalBattle.model.tools.Tool;
 import java.util.Dictionary;
 import java.util.Hashtable;
 
+import static java.lang.Math.round;
+
 public class Player {
     private Grid _grid;
     private Dictionary<Class<? extends Tool>, Integer> _tools;
     private Tool _currentTool;
-    public Player()
+    public Player(int gridLength, int gridWidth, Hashtable<Class<? extends Tool>, Integer> tools, boolean island)
     {
-        _grid = new Grid(10,10);
-        _tools = new Hashtable<>();
-        _tools.put(Torpedo.class, -1);
-        _tools.put(Bomb.class, 1);
-        _tools.put(Sonar.class, 1);
+        _grid = new Grid(gridLength,gridWidth);
+        _tools = tools; // Change selon le mode de jeu (Tout les armes en mode normal, que les torpèdes en mode île)
         _currentTool = new Torpedo();
+        if (island)
+        {
+            _grid.initIsland();
+        }
     }
+
     public void useTool(Grid grid, Position pos)
     {
         if(grid.getTypeObsPos(pos) == ObstacleType.EARTH)

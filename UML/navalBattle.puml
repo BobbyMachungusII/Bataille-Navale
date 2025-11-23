@@ -33,15 +33,13 @@ package navalBattle
                 +dig(pos : Position) : Tool
                 +getTypeObsPos(p : Position) : ObstacleType
                 +fit(pos : Position) : Boolean
+                +initIsland()
             }
             Interface GridObserver
             {
                 +notifyHit(pos : Position)
                 +notifyDig((pos : Position)
 
-            }
-            class GridIsland extends Grid
-            {
             }
             'Hashtable qui associe une position a un obstacle
             Grid o-->"*\n-_posObstacle" navalBattle.model.Position : > have
@@ -91,65 +89,89 @@ package navalBattle
             }
             class Torpedo implements Tool
             {
+                +<<create>> Torpedo()
             }
             class Bomb implements Tool
             {
+                +<<create>> Bomb()
             }
             class Sonar implements Tool
             {
+                +<<create>> Sonar()
             }
-            'class Shovel implements Tool
+            class Shovel implements Tool
+            {
+                +<<create>> Shovel()
+            }
         }
         package traps
         {
             abstract class Trap extends navalBattle.model.Obstacle
             {
+                +<<create>> Trap()
             }
             class BlackHole extends Trap
             {
+                +<<create>> BlackHole()
             }
             class Tornado extends Trap
             {
+                +<<create>> Tornado()
             }
         }
         package player
         {
             abstract class Player
             {
+                +<<create>> Player(gridLength: Integer, gridWidth: Integer, tools: Hashtable<Tool, Integer>, island: Boolean)
                 +useTool(target : Grid, pos : Position)
                 +setCurrentTool(tool : Tool) : Boolean
                 +addTool(tool : Tool)
                 +getGrid() : Grid
             }
-            Player o--->"*\n_tools" navalBattle.model.tools.Tool : > have
+            Player o--->"1/*\n_tools" navalBattle.model.tools.Tool : > have
             Player o--->"1\n_currentTool" navalBattle.model.tools.Tool : > use
             Player o-->"1\n_grid"  navalBattle.model.grid.Grid : > have
+
             class Human extends Player
             {
+                +<<create>> Human(gridLength: Integer, gridWidth: Integer, tools: Hashtable<Tool, Integer>, island: Boolean)
+                +useTool(target : Grid, pos : Position)
+                +setCurrentTool(tool : Tool) : Boolean
+                +addTool(tool : Tool)
+                +getGrid() : Grid
             }
             class Computer extends Player
             {
+                +<<create>> Computer(gridLength: Integer, gridWidth: Integer, tools: Hashtable<Tool, Integer>, island: Boolean)
+                +useTool(target : Grid, pos : Position)
+                +setCurrentTool(tool : Tool) : Boolean
+                +addTool(tool : Tool)
+                +getGrid() : Grid
             }
-            package iaStrategy
+            package AIStrategy
             {
-                Interface IaStrategy
+                Interface AIStrategy
                 {
+                +<<create>> AIStrategy()
                 }
-                class RandStrat implements IaStrategy
+                class RandStrat implements AIStrategy
                 {
+                +<<create>> RandStrat()
                 }
-                class SmartStrat implements IaStrategy
+                class SmartStrat implements AIStrategy
                 {
+                +<<create>> SmartStrat()
                 }
             }
-            Computer o-->"1\n_strategy" navalBattle.model.player.iaStrategy.IaStrategy : > applies
+            Computer o-->"1\n_strategy" navalBattle.model.player.AIStrategy.AIStrategy : > applies
         }
     }
-    package view
+    package View
     {
 
     }
-    package controller
+    package Controller
     {
         class GameControllerClassic
         {
@@ -157,11 +179,8 @@ package navalBattle
             +turn()
             -isEnd() : Boolean
         }
-        'class GameControllerIsland
-        '{
-        '}
-        GameControllerClassic o-->"2\n_player" navalBattle.model.player.Player : > manage
-        'GameControllerIsland o-->"2\n_player" navalBattle.model.player.Player : > manage
+        GameControllerClassic o-->"1\n_player1" navalBattle.model.player.Player : > manage
+        GameControllerClassic o-->"1\n_player2" navalBattle.model.player.Player : > manage
     }
 }
 @enduml

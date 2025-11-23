@@ -10,6 +10,8 @@ import navalBattle.model.tools.Tool;
 import java.util.*;
 import java.util.function.BiFunction;
 
+import static java.lang.Math.round;
+
 public class Grid
 {
     private int _length;
@@ -103,5 +105,16 @@ public class Grid
             return this._posObstacle.get(p).getObsType();
         }
         return ObstacleType.WATER;
+    }
+
+    public void initIsland()
+    {
+        for (int i = round(_length/100 * 40) ; i < round(_length/100 * 70) ; i++)
+        {
+            for (int j = round(_width/100 * 40) ; j < round(_width/100 * 70) ; j++)
+            {
+                addObs(new Earth(ObstacleType.EARTH,1,1), new Position(i,j), 0);
+            }
+        }
     }
 }
