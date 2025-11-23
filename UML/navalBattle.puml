@@ -168,12 +168,16 @@ package navalBattle
     }
     package View
     {
-
+        class GridObserverWindow implements navalBattle.model.grid.GridObserver
+        {
+            +<<create>>GridObserverWindow()
+        }
     }
     package Controller
     {
         class GameControllerClassic
         {
+            +<<create>>GameControllerClassic()
             +setGame()
             +turn()
             -isEnd() : Boolean
