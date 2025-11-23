@@ -27,19 +27,33 @@ package navalBattle
                 -_length : Integer
                 -_width : Integer
                 +<<create>> Grid(length : Integer, width : Integer)
-                +addObs(obs : Obstacle, pos : Position)
+                +addObs(obs : Obstacle, pos : Position, dir : Integer)
                 +hit(pos : Position) : Boolean
                 +search(pos : Position) : Integer
                 +dig(pos : Position) : Tool
+                +getTypeObsPos(p : Position) : ObstacleType
+                +fit(pos : Position) : Boolean
+            }
+            Interface GridObserver
+            {
+                +notifyHit(pos : Position)
+                +notifyDig((pos : Position)
+
             }
             class GridIsland extends Grid
             {
             }
+            'Hashtable qui associe une position a un obstacle
             Grid o-->"*\n-_posObstacle" navalBattle.model.Position : > have
+            'ArrayList des position deja visé
             Grid o-->"*\n-_posHit" navalBattle.model.Position : > already hit
+
+            Grid o--->"*\n-_observer" navalBattle.model.grid.GridObserver : > is observed
         }
         abstract class Obstacle
         {
+            -_length : Integer
+            -_width : Integer
             +<<create>> Obstacle(buildStart : Position, buildEnd : Position)
         }
         Obstacle o-->"1\n_type"ObstacleType : > is
@@ -59,14 +73,14 @@ package navalBattle
                 -_pv : Integer
                 +<<create>> Ship(shipT : ShipType, length : Integer, direction : Integer)
                 +hit(pos : Integer) : Boolean
-                +isDead() : Boolean
+                +getShipType() : ShipType
             }
             Ship o-> "1\n _type" ShipType : > is
         }
         class Earth extends navalBattle.model.Obstacle
         {
                 +<<create>> Earth(tool: Tool)
-                +retrieveTool(): Tool
+                +getTool() : Tool
         }
         Earth o--->"0-1\n-_tool" tools.Tool : > can hide tool
         package tools
@@ -103,8 +117,9 @@ package navalBattle
             abstract class Player
             {
                 +useTool(target : Grid, pos : Position)
-                +setTool(tool : Tool) : Boolean
+                +setCurrentTool(tool : Tool) : Boolean
                 +addTool(tool : Tool)
+                +getGrid() : Grid
             }
             Player o--->"*\n_tools" navalBattle.model.tools.Tool : > have
             Player o--->"1\n_currentTool" navalBattle.model.tools.Tool : > use
@@ -138,12 +153,15 @@ package navalBattle
     {
         class GameControllerClassic
         {
+            +setGame()
+            +turn()
+            -isEnd() : Boolean
         }
-        class GameControllerIsland
-        {
-        }
+        'class GameControllerIsland
+        '{
+        '}
         GameControllerClassic o-->"2\n_player" navalBattle.model.player.Player : > manage
-        GameControllerIsland o-->"2\n_player" navalBattle.model.player.Player : > manage
+        'GameControllerIsland o-->"2\n_player" navalBattle.model.player.Player : > manage
     }
 }
 @enduml

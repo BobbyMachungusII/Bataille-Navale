@@ -8,19 +8,14 @@ public class Ship extends Obstacle {
     private int _pv;
     public Ship(ShipType shipT, int length,int witdh, int direction)
     {
-        super(ObstacleType.SHIP, length, witdh, direction);
+        super(ObstacleType.SHIP, length, witdh);
         this._shipType = shipT;
         _pv = _length*_width;
 
     }
-    public boolean hit()
+    public void hit()
     {
         _pv--;
-        return isDead();
-    }
-    public boolean isDead()
-    {
-        return _pv==0;
     }
     public ShipType getShipType()
     {
