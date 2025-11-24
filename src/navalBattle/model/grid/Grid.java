@@ -82,8 +82,6 @@ public class Grid
                 Obstacle obs = this._posObstacle.get(pos);
                 switch (obs.getObsType()) {
                     case SHIP -> ((Ship) obs).hit();
-                    case EARTH -> {
-                    }
                     // case TRAP -> ((Trap)obs)obs.
                     default -> throw new IllegalStateException("obstacle inconnu ");
                 }
@@ -104,7 +102,7 @@ public class Grid
         {
             return this._posObstacle.get(p).getObsType();
         }
-        return ObstacleType.WATER;
+        return null;
     }
 
     public void initIsland()

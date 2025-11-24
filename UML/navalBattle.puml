@@ -10,7 +10,6 @@ package navalBattle
             SHIP
             TRAP
             EARTH
-            WATER
         }
         class Position
         {
@@ -28,7 +27,7 @@ package navalBattle
                 -_width : Integer
                 +<<create>> Grid(length : Integer, width : Integer)
                 +addObs(obs : Obstacle, pos : Position, dir : Integer)
-                +hit(pos : Position) : Boolean
+                +hit(offender : Player, pos : Position) : Boolean
                 +search(pos : Position) : Integer
                 +dig(pos : Position) : Tool
                 +getTypeObsPos(p : Position) : ObstacleType
@@ -85,7 +84,7 @@ package navalBattle
         {
             Interface Tool
             {
-                +target(grid : Grid, pos : Position)
+                +target(offender : Player, grid : Grid, pos : Position)
             }
             class Torpedo implements Tool
             {
