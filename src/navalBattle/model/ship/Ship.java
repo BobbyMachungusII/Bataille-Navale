@@ -6,7 +6,7 @@ import navalBattle.model.ObstacleType;
 public class Ship extends Obstacle {
     private ShipType _shipType;
     private int _pv;
-    public Ship(ShipType shipT, int length,int witdh, int direction)
+    public Ship(ShipType shipT, int length,int witdh)
     {
         super(ObstacleType.SHIP, length, witdh);
         this._shipType = shipT;

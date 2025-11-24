@@ -99,10 +99,10 @@ package navalBattle
             {
                 +<<create>> Sonar()
             }
-            class Shovel implements Tool
-            {
-                +<<create>> Shovel()
-            }
+            'class Shovel implements Tool
+            '{
+            '    +<<create>> Shovel()
+            '}
         }
         package traps
         {
