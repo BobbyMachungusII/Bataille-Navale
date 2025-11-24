@@ -31,10 +31,6 @@ public class Player {
 
     public void useTool(Grid grid, Position pos)
     {
-        if(grid.getTypeObsPos(pos) == ObstacleType.EARTH)
-        {
-            this.addTool(grid.dig(pos));
-        }
         _currentTool.target(grid,pos);
     }
     public boolean setCurrentTool(Tool tool)

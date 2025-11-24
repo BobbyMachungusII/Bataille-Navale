@@ -1,6 +1,8 @@
 package navalBattle.model;
 
-public class Obstacle {
+import navalBattle.model.players.Player;
+
+public abstract class Obstacle {
     private ObstacleType _type;
     protected int _length;
     protected int _width;
@@ -19,4 +21,5 @@ public class Obstacle {
         return this._length;
     }
     public int getWidth() {return  this._width;}
+    public abstract void hit(Player offender, Position pos);
 }
