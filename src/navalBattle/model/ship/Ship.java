@@ -3,6 +3,7 @@ package navalBattle.model.ship;
 import navalBattle.model.Obstacle;
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
+import navalBattle.model.players.Player;
 
 public class Ship extends Obstacle {
     private ShipType _shipType;
@@ -18,8 +19,9 @@ public class Ship extends Obstacle {
     {
         return this._shipType;
     }
+
     @Override
-    public void hit(Position pos) {
+    public void hit(Player offender, Position pos) {
         _pv--;
     }
 }

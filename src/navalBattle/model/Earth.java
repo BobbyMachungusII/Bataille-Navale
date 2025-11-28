@@ -6,8 +6,8 @@ import navalBattle.model.tools.Tool;
 public class Earth extends Obstacle{
     private Tool _tool;
 
-    public Earth(ObstacleType t, int length, int width) {
-        super(t, length, width);
+    public Earth(int length, int width) {
+        super(ObstacleType.EARTH, length, width);
     }
     public Tool getTool()
     {

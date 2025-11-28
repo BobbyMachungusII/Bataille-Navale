@@ -7,7 +7,7 @@ import navalBattle.model.players.Player;
 
 public abstract class Trap extends Obstacle {
 
-    public Trap(ObstacleType t, int length, int width) {
-        super(t, length, width);
+    public Trap(int length, int width) {
+        super(ObstacleType.TRAP, length, width);
     }
 }
