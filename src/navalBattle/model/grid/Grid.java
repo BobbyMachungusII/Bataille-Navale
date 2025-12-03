@@ -4,6 +4,7 @@ import navalBattle.model.Earth;
 import navalBattle.model.Obstacle;
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
+import navalBattle.model.players.Player;
 import navalBattle.model.ship.Ship;
 import navalBattle.model.tools.Tool;
 
@@ -26,7 +27,7 @@ public class Grid
         this._posHit = new ArrayList<>();
     }
 
-    public boolean addObs(Obstacle obs, Position pos, int dir) {
+    public boolean addObs(Obstacle obs, Position pos, Direction dir) {
         int length = obs.getLength();
         int width = obs.getWidth();
 
@@ -37,11 +38,11 @@ public class Grid
             int x = pos.getX();
             int y = pos.getY();
 
-            return switch (dir % 4) {
-                case 0 -> new Position(x + dx, y - dy);        // haut
-                case 1 -> new Position(x + dy, y + dx);        // droite
-                case 2 -> new Position(x + dx, y + dy);        // bas
-                case 3 -> new Position(x - dy, y + dx);        // gauche
+            return switch (dir) {
+                case NORTH -> new Position(x + dx, y - dy);
+                case EAST -> new Position(x + dy, y + dx);
+                case SOUTH -> new Position(x + dx, y + dy);
+                case WEST -> new Position(x - dy, y + dx);
                 default -> pos;
             };
         };
@@ -75,16 +76,13 @@ public class Grid
         int y = pos.getY();
         return x > 0 && y > 0 && x <= this._length && y <= this._width;
     }
-    public void hit(Position pos)
+    public void hit(Player offender, Position pos)
     {
         if (!this._posHit.contains(pos)) {
             if (this._posObstacle.containsKey(pos)) {
                 Obstacle obs = this._posObstacle.get(pos);
-                switch (obs.getObsType()) {
-                    case SHIP -> ((Ship) obs).hit();
-                    // case TRAP -> ((Trap)obs)obs.
-                    default -> throw new IllegalStateException("obstacle inconnu ");
-                }
+                _posHit.add(pos);
+                obs.hit(offender, pos);
             }
         }
     }

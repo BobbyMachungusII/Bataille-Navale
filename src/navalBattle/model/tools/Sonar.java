@@ -2,12 +2,11 @@ package navalBattle.model.tools;
 
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
-
-import java.lang.annotation.Target;
+import navalBattle.model.players.Player;
 
 public class Sonar implements Tool {
     @Override
-    public TargetReturn target(Grid grid, Position pos) {
+    public void target(Player offender, Grid gridVictim, Position pos) {
 
     }
 }
