@@ -82,33 +82,37 @@ package navalBattle
         Earth o--->"0-1\n-_tool" tools.Tool : > can hide tool
         package tools
         {
-            Enum TypeShoot
+            Enum TargetType
             {
-                ATTACK
+                SHOOT
                 SEARCH
             }
-            Interface Tool
+            abstract class Tool
             {
-                +target(offender : Player, grid : Grid, pos : Position) : ResultShoot
+                +target(offender : Player, grid : Grid, pos : Position) : TargetReturn
             }
             class Torpedo implements Tool
             {
                 +<<create>> Torpedo()
+                + target(offender : Player, grid : Grid, pos : Position) : TargetReturn
             }
             class Bomb implements Tool
             {
                 +<<create>> Bomb()
+                + target(offender : Player, grid : Grid, pos : Position) : TargetReturn
             }
             class Sonar implements Tool
             {
                 +<<create>> Sonar()
+                + target(offender : Player, grid : Grid, pos : Position) : TargetReturn
             }
-            class ResultShoot
+            class TargetReturn
             {
                 -_result : int
                 +<<create>> ResultShoot(t : TypeAttack, result : Integer)
             }
-            ResultShoot o--->"1\n_type" navalBattle.model.tools.TypeShoot : > have
+            TargetReturn o--->"1\n_type" navalBattle.model.tools.TargetType : > has
+            Tool o--->"1\n_returnVal" navalBattle.model.tools.TargetReturn : > returns
             'class Shovel implements Tool
             '{
             '    +<<create>> Shovel()

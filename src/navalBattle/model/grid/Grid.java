@@ -88,6 +88,17 @@ public class Grid
             }
         }
     }
+
+    public boolean search(Position pos, ObstacleType type)
+    {
+        if (!this._posHit.contains(pos)) {
+            if (this._posObstacle.containsKey(pos)) {
+                return getTypeObsPos(pos) == type;
+            }
+        }
+        return false;
+    }
+
     public Tool dig(Position pos)
     {
         if(this._posObstacle.get(pos).getObsType() == ObstacleType.EARTH)
@@ -111,7 +122,7 @@ public class Grid
         {
             for (int j = round(_width/100 * 40) ; j < round(_width/100 * 70) ; j++)
             {
-                addObs(new Earth(ObstacleType.EARTH,1,1), new Position(i,j), 0);
+                addObs(new Earth(1,1), new Position(i,j), 0);
             }
         }
     }

@@ -3,9 +3,11 @@ package navalBattle.model.tools;
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 
+import java.lang.annotation.Target;
+
 public class Sonar implements Tool {
     @Override
-    public void target(Grid grid, Position pos) {
+    public TargetReturn target(Grid grid, Position pos) {
 
     }
 }
