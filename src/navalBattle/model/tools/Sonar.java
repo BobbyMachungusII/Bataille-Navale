@@ -1,12 +1,25 @@
 package navalBattle.model.tools;
 
+import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.Player;
 
 public class Sonar implements Tool {
     @Override
-    public void target(Player offender, Grid gridVictim, Position pos) {
-
+    public TargetReturn target(Player offender, Grid gridVictim, Position pos) {
+        TargetReturn tr = new TargetReturn(TargetType.SEARCH);
+        tr.setReturnVal(0);
+        for (int i = pos.getX(); i < pos.getX() + 3 ; i++)
+        {
+            for (int j = pos.getY(); j < pos.getY() + 3 ; i++)
+            {
+                if(gridVictim.search(new Position(i,j), ObstacleType.SHIP))
+                {
+                    tr.setReturnVal(i);
+                }
+            }
+        }
+        return tr;
     }
 }

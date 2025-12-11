@@ -76,15 +76,17 @@ public class Grid
         int y = pos.getY();
         return x > 0 && y > 0 && x <= this._length && y <= this._width;
     }
-    public void hit(Player offender, Position pos)
+    public boolean hit(Player offender, Position pos)
     {
         if (!this._posHit.contains(pos)) {
             if (this._posObstacle.containsKey(pos)) {
                 Obstacle obs = this._posObstacle.get(pos);
                 _posHit.add(pos);
                 obs.hit(offender, pos);
+                return true;
             }
         }
+        return false;
     }
 
     public boolean search(Position pos, ObstacleType type)

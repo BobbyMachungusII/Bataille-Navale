@@ -12,6 +12,10 @@ public class TargetReturn {
         this._returnVal = val;
     }
 
+    public void incrementReturnVal() {
+        this._returnVal += 1;
+    }
+
     public int getReturnVal() {
         return this._returnVal;
     }
