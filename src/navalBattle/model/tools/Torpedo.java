@@ -6,7 +6,11 @@ import navalBattle.model.players.Player;
 
 public class Torpedo implements Tool {
     @Override
-    public void target(Player offender, Grid gridVictim, Position pos) {
-        grid.hit(pos);
+    public TargetReturn target(Player offender, Grid gridVictim, Position pos)
+    {
+        TargetReturn tr = new TargetReturn(TargetType.SHOOT);
+        tr.setReturnVal(0);
+        if (gridVictim.hit(offender, pos)) tr.incrementReturnVal();
+        return tr;
     }
 }

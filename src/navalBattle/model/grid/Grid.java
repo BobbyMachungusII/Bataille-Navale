@@ -71,25 +71,42 @@ public class Grid
         }
         return true;
     }
-    public void addObserver(GridObserver obs)
-    {
-        _observers.add(obs);
-    }
     public boolean fit(Position pos)
     {
         int x = pos.getX();
         int y = pos.getY();
         return x > 0 && y > 0 && x <= this._length && y <= this._width;
     }
-    public void hit(Player offender, Position pos)
+    public boolean hit(Player offender, Position pos)
     {
         if (!this._posHit.contains(pos)) {
             if (this._posObstacle.containsKey(pos)) {
                 Obstacle obs = this._posObstacle.get(pos);
                 _posHit.add(pos);
                 obs.hit(offender, pos);
+                return true;
             }
         }
+        return false;
+    }
+
+    public boolean search(Position pos, ObstacleType type)
+    {
+        if (!this._posHit.contains(pos)) {
+            if (this._posObstacle.containsKey(pos)) {
+                return getTypeObsPos(pos) == type;
+            }
+        }
+        return false;
+    }
+
+    public Tool dig(Position pos)
+    {
+        if(this._posObstacle.get(pos).getObsType() == ObstacleType.EARTH)
+        {
+            return ((Earth)_posObstacle.get(pos)).getTool();
+        }
+        return null;
     }
     public ObstacleType getTypeObsPos(Position p)
     {

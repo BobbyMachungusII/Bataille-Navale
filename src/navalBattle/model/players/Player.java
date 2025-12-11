@@ -36,6 +36,7 @@ public class Player {
             _currentTool = tool;
         }
     }
+
     public void addTool(Tool tool)
     {
         Class<? extends Tool> type = tool.getClass();
