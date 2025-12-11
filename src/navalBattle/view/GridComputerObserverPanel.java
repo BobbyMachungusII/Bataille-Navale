@@ -8,13 +8,13 @@ import javax.swing.*;
 import java.awt.*;
 
 public class GridComputerObserverPanel extends JPanel implements GridObserver {
-    private JButton[][] gridButtons; // tableau des boutons
+    private JButton[][] _gridButtons; // tableau des boutons
 
     public GridComputerObserverPanel(GameControllerClassic gc) {
 
         int length = gc.getLengthGrid(2), width = gc.getWidthGrid(2);
         // INITIALISATION DU TABLEAU DE BOUTONS
-        gridButtons = new JButton[length][width];
+        _gridButtons = new JButton[length][width];
 
         this.setLayout(new GridLayout(length, width));
 
@@ -30,9 +30,20 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
                 cell.addActionListener(e -> {
                     gc.playerAttack(p);
                 });
-                gridButtons[row][col] = cell;
+                _gridButtons[row][col] = cell;
                 this.add(cell);
             }
+        }
+    }
+    @Override
+    public void notifyHit(Position p, int result) {
+        if(result ==0)
+        {
+            _gridButtons[p.getX()][p.getY()].setBackground(Color.BLACK);
+        }
+        else
+        {
+            _gridButtons[p.getX()][p.getY()].setBackground(Color.RED);
         }
     }
 }
