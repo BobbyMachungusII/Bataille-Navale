@@ -122,8 +122,9 @@ public class Grid
         {
             for (int j = round(_width/100 * 40) ; j < round(_width/100 * 70) ; j++)
             {
-                addObs(new Earth(1,1), new Position(i,j), 0);
+                addObs(new Earth(1,1), new Position(i,j), Direction.NORTH);
             }
         }
+
     }
 }

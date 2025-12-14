@@ -13,6 +13,10 @@ public class Earth extends Obstacle{
     {
         return this._tool;
     }
+    public void setTool(Tool tool)
+    {
+        this._tool = tool;
+    }
     @Override
     public void hit(Player offender, Position pos) {
         offender.addTool(this._tool);
