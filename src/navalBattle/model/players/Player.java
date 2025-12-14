@@ -1,5 +1,6 @@
 package navalBattle.model.players;
 
+import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.tools.Torpedo;
@@ -28,20 +29,30 @@ public class Player {
     {
         _currentTool.target(this, victim.getGrid(),pos);
     }
-    public boolean setCurrentTool(Tool tool)
+    public void setCurrentTool(Tool tool)
     {
         if(_tools.get(tool)>0)
         {
             _currentTool = tool;
-            return true;
         }
-        return false;
     }
 
     public void addTool(Tool tool)
     {
         Class<? extends Tool> type = tool.getClass();
         _tools.put(type, _tools.get(type) + 1);
+    }
+    public ObstacleType getObsTypePos(Position p)
+    {
+        return _grid.getTypeObsPos(p);
+    }
+    public int getLengthGrid()
+    {
+        return _grid.getLength();
+    }
+    public int getWidthGrid()
+    {
+        return _grid.getWidth();
     }
     public Grid getGrid()
     {

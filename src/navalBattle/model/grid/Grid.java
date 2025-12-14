@@ -19,6 +19,7 @@ public class Grid
     private int _width;
     private Hashtable<Position, Obstacle> _posObstacle;
     private ArrayList<Position> _posHit;
+    private ArrayList<GridObserver> _observers;
 
     public Grid(int length, int width) {
         this._length = length;
@@ -116,6 +117,12 @@ public class Grid
         return null;
     }
 
+    private void notifyObsHit(Position p, int result)
+    {
+        for (GridObserver observer : _observers) {
+            observer.notifyHit(p, result);
+        }
+    }
     public void initIsland()
     {
         for (int i = round(_length/100 * 40) ; i < round(_length/100 * 70) ; i++)
@@ -126,5 +133,13 @@ public class Grid
             }
         }
 
+    }
+    public int getLength()
+    {
+        return _length;
+    }
+    public int getWidth()
+    {
+        return _length;
     }
 }

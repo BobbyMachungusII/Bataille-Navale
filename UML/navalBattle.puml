@@ -37,8 +37,6 @@ package navalBattle
             Interface GridObserver
             {
                 +notifyHit(pos : Position)
-                +notifyDig((pos : Position)
-
             }
             'Hashtable qui associe une position a un obstacle
             Grid o-->"*\n-_posObstacle" navalBattle.model.Position : > have
