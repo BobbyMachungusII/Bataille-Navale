@@ -24,8 +24,4 @@ public class Human extends Player{
         _currentTool.target(this, victim.getGrid(),pos);
         // Notify Observers!!
     }
-    public int getNbTool(ToolType t)
-    {
-        return _tools.get(t);
-    }
 }

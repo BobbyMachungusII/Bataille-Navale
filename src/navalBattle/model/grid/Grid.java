@@ -140,6 +140,6 @@ public class Grid
     }
     public int getWidth()
     {
-        return _length;
+        return _width;
     }
 }

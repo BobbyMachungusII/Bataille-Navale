@@ -3,6 +3,7 @@ package navalBattle.model.players;
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
+import navalBattle.model.tools.ToolType;
 import navalBattle.model.tools.Torpedo;
 import navalBattle.model.tools.Tool;
 
@@ -64,5 +65,9 @@ public abstract class Player {
     public Grid getGrid()
     {
         return _grid;
+    }
+    public int getNbTool(ToolType t)
+    {
+        return _tools.get(t);
     }
 }

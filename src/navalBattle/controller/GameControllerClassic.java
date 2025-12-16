@@ -3,7 +3,6 @@ package navalBattle.controller;
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.players.Player;
-import navalBattle.model.tools.Tool;
 import navalBattle.model.tools.ToolType;
 
 public class GameControllerClassic {
@@ -77,7 +76,7 @@ public class GameControllerClassic {
             case 2 -> {
                 return _j2.getNbTool(t);
             }
-            case default -> {return -1;}
+            default -> {return -1;}
         }
     }
     public void setUpGame(int gridSize, boolean islandMode, boolean islandSize, boolean iaSmart)
