@@ -12,7 +12,7 @@ import java.util.Hashtable;
 
 public class Player {
     private Grid _grid;
-    private Dictionary<Class<? extends Tool>, Integer> _tools;
+    protected Dictionary<Class<? extends Tool>, Integer> _tools;
     private Tool _currentTool;
     public Player(int gridLength, int gridWidth, Hashtable<Class<? extends Tool>, Integer> tools, boolean island)
     {

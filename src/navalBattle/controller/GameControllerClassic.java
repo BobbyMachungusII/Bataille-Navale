@@ -4,6 +4,7 @@ import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.players.Player;
 import navalBattle.model.tools.Tool;
+import navalBattle.model.tools.ToolType;
 
 public class GameControllerClassic {
     private Player _j1;
@@ -17,7 +18,7 @@ public class GameControllerClassic {
     {
         _j1.useTool(_j2, p);
     }
-    public void playerSetTool(Tool t)
+    public void playerSetTool(ToolType t)
     {
         _j1.setCurrentTool(t);
     }
@@ -65,5 +66,22 @@ public class GameControllerClassic {
                 return null;
             }
         }
+    }
+    public int getNbTool(int player, ToolType t)
+    {
+        switch (player)
+        {
+            case 1 -> {
+                return _j1.getNbTool(t);
+            }
+            case 2 -> {
+                return _j2.getNbTool(t);
+            }
+            case default -> {return -1;}
+        }
+    }
+    public void setUpGame(int gridSize, boolean islandMode, boolean islandSize, boolean iaSmart)
+    {
+
     }
 }
