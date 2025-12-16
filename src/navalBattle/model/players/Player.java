@@ -45,22 +45,18 @@ public abstract class Player {
         Class<? extends Tool> type = tool.getClass();
         _tools.put(type, _tools.get(type) + 1);
     }
-
     public ObstacleType getObsTypePos(Position p)
     {
         return _grid.getTypeObsPos(p);
     }
-
     public int getLengthGrid()
     {
         return _grid.getLength();
     }
-
     public int getWidthGrid()
     {
         return _grid.getWidth();
     }
-
     public Grid getGrid()
     {
         return _grid;
