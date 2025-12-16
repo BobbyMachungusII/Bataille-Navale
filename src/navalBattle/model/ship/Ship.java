@@ -24,4 +24,8 @@ public class Ship extends Obstacle {
     public void hit(Player offender, Position pos) {
         _pv--;
     }
+    public boolean isDestroyed()
+    {
+        return _pv > 0;
+    }
 }

@@ -10,7 +10,7 @@ import java.awt.*;
 public class GridComputerObserverPanel extends JPanel implements GridObserver {
     private JButton[][] _gridButtons; // tableau des boutons
 
-    public GridComputerObserverPanel(GameControllerClassic gc) {
+    public GridComputerObserverPanel(GameControllerClassic gc, NavalBattleMainView mainFrame) {
 
         int length = gc.getLengthGrid(2), width = gc.getWidthGrid(2);
         // INITIALISATION DU TABLEAU DE BOUTONS
@@ -29,6 +29,7 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
                 Position p = new Position(row,col);
                 cell.addActionListener(e -> {
                     gc.playerAttack(p);
+                    if(gc.onePlayerLoose()){ mainFrame.showEnd();}
                 });
                 _gridButtons[row][col] = cell;
                 this.add(cell);

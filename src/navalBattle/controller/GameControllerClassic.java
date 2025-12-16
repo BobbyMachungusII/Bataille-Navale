@@ -84,4 +84,18 @@ public class GameControllerClassic {
     {
 
     }
+    public boolean onePlayerLoose()
+    {
+        return _j1.isDead() || _j2.isDead();
+    }
+    public int whoWin()
+    {
+        if(_j1.isDead())
+        {
+            return 2;
+        }
+        else {
+            return 1;
+        }
+    }
 }

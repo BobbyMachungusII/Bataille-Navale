@@ -6,8 +6,8 @@ import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.players.Player;
 import navalBattle.model.ship.Ship;
-import navalBattle.model.tools.Tool;
 
+import java.security.Key;
 import java.util.*;
 import java.util.function.BiFunction;
 
@@ -17,17 +17,17 @@ public class Grid
 {
     private int _length;
     private int _width;
-    private Hashtable<Position, Obstacle> _posObstacle;
+    private HashMap<Position, Obstacle> _posObstacle;
     private ArrayList<Position> _posHit;
     private ArrayList<GridObserver> _observers;
 
     public Grid(int length, int width) {
         this._length = length;
         this._width = width;
-        this._posObstacle = new Hashtable<>();
+        this._posObstacle = new HashMap<>();
         this._posHit = new ArrayList<>();
+        this._observers = new ArrayList<>();
     }
-
     public boolean addObs(Obstacle obs, Position pos, Direction dir) {
         int length = obs.getLength();
         int width = obs.getWidth();
@@ -99,15 +99,6 @@ public class Grid
         }
         return false;
     }
-
-    public Tool dig(Position pos)
-    {
-        if(this._posObstacle.get(pos).getObsType() == ObstacleType.EARTH)
-        {
-            return ((Earth)_posObstacle.get(pos)).getTool();
-        }
-        return null;
-    }
     public ObstacleType getTypeObsPos(Position p)
     {
         if(this._posObstacle.containsKey(p))
@@ -133,6 +124,15 @@ public class Grid
             }
         }
 
+    }
+    public boolean allShipDead()
+    {
+        for (Obstacle obs : _posObstacle.values()) {
+            if (obs.getObsType() == ObstacleType.SHIP && !((Ship)obs).isDestroyed()) {
+                return false;
+            }
+        }
+        return true;
     }
     public int getLength()
     {

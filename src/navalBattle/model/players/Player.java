@@ -45,6 +45,10 @@ public abstract class Player {
         Class<? extends Tool> type = tool.getClass();
         _tools.put(type, _tools.get(type) + 1);
     }
+    public boolean isDead()
+    {
+        return _grid.allShipDead();
+    }
     public ObstacleType getObsTypePos(Position p)
     {
         return _grid.getTypeObsPos(p);
