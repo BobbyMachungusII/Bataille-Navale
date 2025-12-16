@@ -10,10 +10,10 @@ import java.util.Dictionary;
 import java.util.Hashtable;
 
 
-public class Player {
-    private Grid _grid;
-    private Dictionary<Class<? extends Tool>, Integer> _tools;
-    private Tool _currentTool;
+public abstract class Player {
+    protected Grid _grid;
+    protected Dictionary<Class<? extends Tool>, Integer> _tools;
+    protected Tool _currentTool;
     public Player(int gridLength, int gridWidth, Hashtable<Class<? extends Tool>, Integer> tools, boolean island)
     {
         _grid = new Grid(gridLength,gridWidth);
@@ -25,10 +25,8 @@ public class Player {
         }
     }
 
-    public void useTool(Player victim, Position pos)
-    {
-        _currentTool.target(this, victim.getGrid(),pos);
-    }
+    public abstract void useTool(Player victim, Position pos);
+
     public void setCurrentTool(Tool tool)
     {
         if(_tools.get(tool)>0)
@@ -37,23 +35,32 @@ public class Player {
         }
     }
 
+    public Tool getCurrentTool()
+    {
+        return _currentTool;
+    }
+
     public void addTool(Tool tool)
     {
         Class<? extends Tool> type = tool.getClass();
         _tools.put(type, _tools.get(type) + 1);
     }
+
     public ObstacleType getObsTypePos(Position p)
     {
         return _grid.getTypeObsPos(p);
     }
+
     public int getLengthGrid()
     {
         return _grid.getLength();
     }
+
     public int getWidthGrid()
     {
         return _grid.getWidth();
     }
+
     public Grid getGrid()
     {
         return _grid;
