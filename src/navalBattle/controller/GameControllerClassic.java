@@ -3,7 +3,10 @@ package navalBattle.controller;
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
 import navalBattle.model.players.Player;
+import navalBattle.model.tools.Bomb;
+import navalBattle.model.tools.Sonar;
 import navalBattle.model.tools.ToolType;
+import navalBattle.model.tools.Torpedo;
 
 public class GameControllerClassic {
     private Player _j1;
@@ -19,7 +22,12 @@ public class GameControllerClassic {
     }
     public void playerSetTool(ToolType t)
     {
-        _j1.setCurrentTool(t);
+        switch (t)
+        {
+            case TORPEDO -> _j1.setCurrentTool(new Torpedo());
+            case BOMB -> _j1.setCurrentTool(new Bomb());
+            case SONAR ->  _j1.setCurrentTool(new Sonar());
+        }
     }
     public int getLengthGrid(int player)
     {

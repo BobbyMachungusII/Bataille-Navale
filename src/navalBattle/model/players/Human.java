@@ -14,7 +14,7 @@ import java.util.Hashtable;
 public class Human extends Player{
 
 
-    public Human(int gridLength, int gridWidth, Hashtable<Class<? extends Tool>, Integer> tools, boolean island)
+    public Human(int gridLength, int gridWidth, Hashtable<ToolType, Integer> tools, boolean island)
     {
         super(gridLength, gridWidth, tools, island);
     }

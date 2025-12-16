@@ -13,9 +13,9 @@ import java.util.Hashtable;
 
 public abstract class Player {
     protected Grid _grid;
-    protected Dictionary<Class<? extends Tool>, Integer> _tools;
+    protected Dictionary<ToolType, Integer> _tools;
     protected Tool _currentTool;
-    public Player(int gridLength, int gridWidth, Hashtable<Class<? extends Tool>, Integer> tools, boolean island)
+    public Player(int gridLength, int gridWidth, Hashtable<ToolType, Integer> tools, boolean island)
     {
         _grid = new Grid(gridLength,gridWidth);
         _tools = tools; // Change selon le mode de jeu (Tout les armes en mode normal, que les torpilles en mode île)
@@ -41,10 +41,9 @@ public abstract class Player {
         return _currentTool;
     }
 
-    public void addTool(Tool tool)
+    public void addTool(ToolType tool)
     {
-        Class<? extends Tool> type = tool.getClass();
-        _tools.put(type, _tools.get(type) + 1);
+        _tools.put(tool, _tools.get(tool) + 1);
     }
     public boolean isDead()
     {
