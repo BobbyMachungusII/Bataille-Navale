@@ -47,7 +47,7 @@ public class Human extends Player{
     }
     private void notifyObserverAddTool(ToolType tool)
     {
-        if(tool != ToolType.TORPEDO){
+        if(tool != ToolType.TORPEDO && tool != null){
             for (HumanObserver obs : _observers)
             {
                 obs.notifyAddTool(tool, _tools.get(tool));

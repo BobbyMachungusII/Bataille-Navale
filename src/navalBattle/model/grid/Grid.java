@@ -167,7 +167,7 @@ public class Grid
 
         for (int x = startX; x < startX + islandSize; x++) {
             for (int y = startY; y < startY + islandSize; y++) {
-                addObs(new Earth(1, 1), new Position(x, y), Direction.NORTH);
+                addObs(new Earth(1, 1), new Position(x+1, y+1), Direction.NORTH);
             }
         }
     }

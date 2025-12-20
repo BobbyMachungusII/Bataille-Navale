@@ -37,16 +37,17 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
 
                 cell.addActionListener(e -> {
                     boolean isOk = false;
-                    while (!isOk) {
-                        isOk = gc.humanAttack(p);
-                    }
+                    isOk = gc.humanAttack(p);
 
                     if (gc.onePlayerLoose()) {
                         mainFrame.showEnd();
                         return;
                     }
 
-                    gc.computerAttack();
+                    if(isOk)
+                    {
+                        gc.computerAttack();
+                    }
 
                     if (gc.onePlayerLoose()) {
                         mainFrame.showEnd();
