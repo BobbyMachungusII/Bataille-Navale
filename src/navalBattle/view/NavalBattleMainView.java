@@ -11,7 +11,7 @@ public class NavalBattleMainView extends JFrame {
     private GameControllerClassic _gc;
 
     public NavalBattleMainView(GameControllerClassic gc) {
-
+        this.setPreferredSize(new Dimension( 400, 400));
         _gc = gc;
         layout = new CardLayout();
         root = new JPanel(layout);

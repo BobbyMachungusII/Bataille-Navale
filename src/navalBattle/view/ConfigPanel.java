@@ -3,10 +3,12 @@ package navalBattle.view;
 import navalBattle.controller.GameControllerClassic;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class ConfigPanel extends JPanel {
     public ConfigPanel(GameControllerClassic gc, NavalBattleMainView mainFrame)
     {
+        this.setPreferredSize(new Dimension( 800, 800));
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
         JLabel lSize = new JLabel("Choisir la taille (entre 6 et 10) :");

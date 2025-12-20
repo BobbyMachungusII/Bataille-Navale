@@ -21,7 +21,7 @@ public class ToolPanel extends JPanel implements HumanObserver {
     private JRadioButton bSonar;
 
     public ToolPanel(GameControllerClassic gc) {
-
+        this.setPreferredSize(new Dimension( 400, 400));
         this.setLayout(new GridLayout(3, 2, 5, 5));
 
         // Boutons

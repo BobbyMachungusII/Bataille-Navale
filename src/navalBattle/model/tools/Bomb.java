@@ -32,8 +32,11 @@ public class Bomb extends Tool {
         tr.setReturnVal(0);
         for (Position p : target)
         {
-            if(gridVictim.hit(offender, p)) tr.incrementReturnVal();
-            if (gridVictim.shipDead(p)) tr.setSunk(true);
+            if(gridVictim.hit(offender, p))
+            {
+                tr.incrementReturnVal();
+                if (gridVictim.shipDead(p)) tr.setSunk(true);
+            }
         }
 
         return tr;

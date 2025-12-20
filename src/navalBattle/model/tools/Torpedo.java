@@ -14,8 +14,11 @@ public class Torpedo extends Tool {
     {
         TargetReturn tr = new TargetReturn(TargetType.SHOOT);
         tr.setReturnVal(0);
-        if (gridVictim.hit(offender, pos)) tr.incrementReturnVal();
-        if (gridVictim.shipDead(pos)) tr.setSunk(true);
+        if (gridVictim.hit(offender, pos))
+        {
+            tr.incrementReturnVal();
+            if (gridVictim.shipDead(pos)) tr.setSunk(true);
+        }
         return tr;
     }
 }

@@ -10,9 +10,9 @@ import navalBattle.model.players.Human;
 import navalBattle.model.players.Player;
 import navalBattle.model.players.iaStrategy.RandStrat;
 import navalBattle.model.players.iaStrategy.SmartStrat;
-import navalBattle.model.ship.ShipFactory;
+import navalBattle.model.obstacles.ship.ShipFactory;
 import navalBattle.model.tools.*;
-import navalBattle.model.traps.BlackHole;
+import navalBattle.model.obstacles.traps.BlackHole;
 
 import java.util.Hashtable;
 import java.util.Random;

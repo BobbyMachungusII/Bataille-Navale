@@ -1,4 +1,4 @@
-package navalBattle.model.ship;
+package navalBattle.model.obstacles.ship;
 
 public class ShipFactory {
     public static Ship createAirCraftCarrier()

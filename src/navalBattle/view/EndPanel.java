@@ -6,6 +6,7 @@ import java.awt.*;
 public class EndPanel extends JPanel {
     public EndPanel(int winner, NavalBattleMainView mainFrame)
     {
+        this.setPreferredSize(new Dimension( 40, 40));
         this.setLayout(new BorderLayout(10, 10));
 
         JLabel text = new JLabel(
