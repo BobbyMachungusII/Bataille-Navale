@@ -2,15 +2,20 @@ package navalBattle.controller;
 
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
+import navalBattle.model.grid.Direction;
 import navalBattle.model.grid.Grid;
+import navalBattle.model.grid.GridObserver;
 import navalBattle.model.players.Computer;
 import navalBattle.model.players.Human;
 import navalBattle.model.players.Player;
 import navalBattle.model.players.iaStrategy.RandStrat;
 import navalBattle.model.players.iaStrategy.SmartStrat;
+import navalBattle.model.ship.ShipFactory;
 import navalBattle.model.tools.*;
+import navalBattle.model.traps.BlackHole;
 
 import java.util.Hashtable;
+import java.util.Random;
 
 public class GameControllerClassic {
     private Player _j1;
@@ -18,9 +23,13 @@ public class GameControllerClassic {
     public GameControllerClassic()
     {
     }
-    public void playerAttack(Position p)
+    public boolean humanAttack(Position p)
     {
-        _j1.useTool(_j2, p);
+        return _j1.useTool(_j2, p);
+    }
+    public void computerAttack()
+    {
+        _j2.useTool(_j1, null);
     }
     public void playerSetTool(Tool t)
     {
@@ -111,6 +120,15 @@ public class GameControllerClassic {
             _j2 = new Computer(gridJ2, toolsJ2, new RandStrat(gridSize,gridSize));
         }
     }
+    private void addRandObs(Grid g)
+    {
+        g.addObsRand(ShipFactory.createAirCraftCarrier());
+        g.addObsRand(ShipFactory.createDestroyer());
+        g.addObsRand(ShipFactory.createCruiser());
+        g.addObsRand(ShipFactory.createSubmarine());
+        g.addObsRand(ShipFactory.createTorpedo());
+        g.addObsRand(new BlackHole(1,1));
+    }
     public boolean onePlayerLoose()
     {
         return _j1.isDead() || _j2.isDead();
@@ -125,8 +143,12 @@ public class GameControllerClassic {
             return 1;
         }
     }
-    private void addRandObs(Grid g)
+    public void addGridObserver(int player, GridObserver obs)
     {
-
+        switch (player)
+        {
+            case 1 -> _j1.addGridObserver(obs);
+            case 2 -> _j2.addGridObserver(obs);
+        }
     }
 }
