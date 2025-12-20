@@ -1,5 +1,7 @@
 package navalBattle.controller;
 
+import navalBattle.model.grid.Direction;
+import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
@@ -127,6 +129,10 @@ public class GameControllerClassic {
         g.addObsRand(ShipFactory.createTorpedo());
         g.addObsRand(new BlackHole(1,1));
     }
+    public void addObsRand(Obstacle obs)
+    {
+        _j1.addObsRand(obs);
+    }
     public boolean onePlayerLoose()
     {
         return _j1.isDead() || _j2.isDead();
@@ -140,6 +146,10 @@ public class GameControllerClassic {
         else {
             return 1;
         }
+    }
+    public boolean addShipAtPosition(Obstacle obs, Position p, Direction dir)
+    {
+        return _j1.addObs(obs,p,dir);
     }
     public void addGridObserver(int player, GridObserver obs)
     {

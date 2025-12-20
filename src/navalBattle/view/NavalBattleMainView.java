@@ -27,8 +27,8 @@ public class NavalBattleMainView extends JFrame {
         root.add(new MainMenuPanel(this), "MAIN");
         setContentPane(root);
 
-        pack();                     // ajuste au contenu
-        setLocationRelativeTo(null); // centre l’écran
+        pack();
+        setLocationRelativeTo(null);
         setVisible(true);
     }
 
@@ -48,6 +48,12 @@ public class NavalBattleMainView extends JFrame {
         int winner = _gc.whoWin();
         root.add(new EndPanel(winner, this), "END");
         layout.show(root, "END");
+        pack();
+    }
+    public  void showShipPlacement(int gridSize)
+    {
+        root.add(new ShipPlacementPanel(_gc, this,gridSize), "PLACEMENT");
+        layout.show(root, "PLACEMENT");
         pack();
     }
 

@@ -1,5 +1,6 @@
 package navalBattle.model.players;
 
+import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
@@ -49,6 +50,9 @@ public abstract class Player {
                 _currentTool = new Torpedo();
             }
         }
+    }
+    public void addObsRand(Obstacle obs){
+        _grid.addObsRand(obs);
     }
     public boolean isDead()
     {

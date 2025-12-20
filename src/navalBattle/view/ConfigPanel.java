@@ -41,12 +41,12 @@ public class ConfigPanel extends JPanel {
 
 
         // ===== OPTIONS =====
-        //JCheckBox randObs = new JCheckBox("Placement manuel des bateaux");
+        JCheckBox randObs = new JCheckBox("Placement manuel des bateaux");
         JCheckBox island = new JCheckBox("Mode île");
         JCheckBox islandSize = new JCheckBox("Île proportionnée");
         JCheckBox iaMode = new JCheckBox("IA intelligente");
 
-        JCheckBox[] boxes = { island, islandSize, iaMode };
+        JCheckBox[] boxes = {randObs, island, islandSize, iaMode };
         for (JCheckBox box : boxes) {
             box.setBackground(new Color(30, 30, 30));
             box.setForeground(Color.WHITE);
@@ -75,13 +75,17 @@ public class ConfigPanel extends JPanel {
 
                 gc.setUpGame(
                         size,
-                        //!randObs.isSelected(),
-                        true,
+                        !randObs.isSelected(),
                         island.isSelected(),
                         islandSize.isSelected(),
                         iaMode.isSelected()
                 );
 
+                if(randObs.isSelected())
+                {
+                    mainFrame.showShipPlacement(size);
+                    return;
+                }
                 mainFrame.showGame();
 
             } catch (NumberFormatException ex) {
@@ -93,7 +97,7 @@ public class ConfigPanel extends JPanel {
         // ===== AJOUT AU PANEL CENTRAL =====
         center.add(sizePanel);
         center.add(Box.createVerticalStrut(20));
-        //center.add(randObs);
+        center.add(randObs);
         center.add(island);
         center.add(Box.createHorizontalStrut(20));
         center.add(islandSize);

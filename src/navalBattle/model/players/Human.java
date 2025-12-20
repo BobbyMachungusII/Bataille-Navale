@@ -1,5 +1,7 @@
 package navalBattle.model.players;
 
+import navalBattle.model.grid.Direction;
+import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.tools.*;
 
 import java.util.ArrayList;
@@ -38,6 +40,10 @@ public class Human extends Player{
     public void addTool(ToolType tool) {
         super.addTool(tool);
         notifyObserverAddTool(tool);
+    }
+    public boolean addObs(Obstacle obs, Position p, Direction dir)
+    {
+        return _grid.addObs(obs,p,dir);
     }
     private void notifyObserverAddTool(ToolType tool)
     {
