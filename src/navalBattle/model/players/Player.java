@@ -15,15 +15,11 @@ public abstract class Player {
     protected Grid _grid;
     protected Dictionary<ToolType, Integer> _tools;
     protected Tool _currentTool;
-    public Player(int gridLength, int gridWidth, Hashtable<ToolType, Integer> tools, boolean island, boolean islandSize)
+    public Player(Grid g, Hashtable<ToolType, Integer> tools)
     {
-        _grid = new Grid(gridLength,gridWidth);
+        _grid = g;
         _tools = tools; // Change selon le mode de jeu (Tout les armes en mode normal, que les torpilles en mode île)
         _currentTool = new Torpedo();
-        if (island)
-        {
-            _grid.initIsland();
-        }
     }
 
     public abstract void useTool(Player victim, Position pos);

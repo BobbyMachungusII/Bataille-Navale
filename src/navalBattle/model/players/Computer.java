@@ -1,6 +1,7 @@
 package navalBattle.model.players;
 
 import navalBattle.model.Position;
+import navalBattle.model.grid.Grid;
 import navalBattle.model.players.iaStrategy.IaStrategy;
 import navalBattle.model.tools.Tool;
 import navalBattle.model.tools.ToolType;
@@ -10,8 +11,8 @@ import java.util.Hashtable;
 public class Computer extends Player {
     private IaStrategy strat;
 
-    public Computer(int gridLength, int gridWidth, Hashtable<ToolType, Integer> tools, boolean island, boolean islandSize, IaStrategy strat) {
-        super(gridLength, gridWidth, tools, island, islandSize);
+    public Computer(Grid g, Hashtable<ToolType, Integer> tools, IaStrategy strat) {
+        super(g, tools);
         this.strat = strat;
     }
 

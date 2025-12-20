@@ -14,9 +14,9 @@ import java.util.Hashtable;
 public class Human extends Player{
 
 
-    public Human(int gridLength, int gridWidth, Hashtable<ToolType, Integer> tools, boolean island, boolean islandSize)
+    public Human(Grid g, Hashtable<ToolType, Integer> tools)
     {
-        super(gridLength, gridWidth, tools, island, islandSize);
+        super(g, tools);
     }
 
     public void useTool(Player victim, Position pos)

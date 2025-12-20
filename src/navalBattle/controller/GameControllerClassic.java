@@ -2,6 +2,7 @@ package navalBattle.controller;
 
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
+import navalBattle.model.grid.Grid;
 import navalBattle.model.players.Computer;
 import navalBattle.model.players.Human;
 import navalBattle.model.players.Player;
@@ -83,19 +84,31 @@ public class GameControllerClassic {
             default -> {return -1;}
         }
     }
-    public void setUpGame(int gridSize, boolean islandMode, boolean islandSize, boolean iaSmart)
+    public void setUpGame(int gridSize, boolean obsRandom, boolean islandMode, boolean islandSize, boolean iaSmart)
     {
-        Hashtable<ToolType,Integer> tools = new Hashtable<>();
-        tools.put(ToolType.TORPEDO,-1);
-        tools.put(ToolType.BOMB,1);
-        tools.put(ToolType.SONAR,1);
+        Hashtable<ToolType,Integer> toolsJ1 = new Hashtable<>();
+        toolsJ1.put(ToolType.TORPEDO,-1);
+        toolsJ1.put(ToolType.BOMB,1);
+        toolsJ1.put(ToolType.SONAR,1);
 
-        _j1 = new Human(gridSize,gridSize, tools,islandMode,islandSize);
+        Hashtable<ToolType,Integer> toolsJ2 = new Hashtable<>();
+        toolsJ2.put(ToolType.TORPEDO,-1);
+        toolsJ2.put(ToolType.BOMB,1);
+        toolsJ2.put(ToolType.SONAR,1);
+
+        Grid gridJ1 = new Grid(gridSize, gridSize, islandMode, islandSize);
+        Grid gridJ2 = new Grid(gridSize, gridSize, islandMode, islandSize);
+        if (obsRandom)
+        {
+            addRandObs(gridJ1);
+        }
+        addRandObs(gridJ2);
+        _j1 = new Human(gridJ1, toolsJ1);
         if(iaSmart) {
-            _j2 = new Computer(gridSize,gridSize, tools,islandMode,islandSize, new SmartStrat(gridSize,gridSize));
+            _j2 = new Computer(gridJ2, toolsJ2, new SmartStrat(gridSize,gridSize));
         }
         else {
-            _j2 = new Computer(gridSize,gridSize, tools,islandMode,islandSize, new RandStrat(gridSize,gridSize));
+            _j2 = new Computer(gridJ2, toolsJ2, new RandStrat(gridSize,gridSize));
         }
     }
     public boolean onePlayerLoose()
@@ -111,5 +124,9 @@ public class GameControllerClassic {
         else {
             return 1;
         }
+    }
+    private void addRandObs(Grid g)
+    {
+
     }
 }

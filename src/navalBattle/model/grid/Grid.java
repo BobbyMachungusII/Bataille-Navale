@@ -21,12 +21,19 @@ public class Grid
     private ArrayList<Position> _posHit;
     private ArrayList<GridObserver> _observers;
 
-    public Grid(int length, int width) {
+    public Grid(int length, int width, boolean islandMode, boolean islandSize) {
         this._length = length;
         this._width = width;
         this._posObstacle = new HashMap<>();
         this._posHit = new ArrayList<>();
         this._observers = new ArrayList<>();
+        if(islandMode && islandSize)
+        {
+            initIslandProp();
+        }
+        else if(islandMode) {
+            initIsland();
+        }
     }
     public boolean addObs(Obstacle obs, Position pos, Direction dir) {
         int length = obs.getLength();
@@ -114,6 +121,16 @@ public class Grid
             observer.notifyHit(p, result);
         }
     }
+    public void initIslandProp()
+    {
+        for (int i = round(_length/100 * 40) ; i < round(_length/100 * 70) ; i++)
+        {
+            for (int j = round(_width/100 * 40) ; j < round(_width/100 * 70) ; j++)
+            {
+                addObs(new Earth(1,1), new Position(i,j), Direction.NORTH);
+            }
+        }
+    }
     public void initIsland()
     {
         for (int i = round(_length/100 * 40) ; i < round(_length/100 * 70) ; i++)
@@ -123,7 +140,6 @@ public class Grid
                 addObs(new Earth(1,1), new Position(i,j), Direction.NORTH);
             }
         }
-
     }
     public boolean allShipDead()
     {

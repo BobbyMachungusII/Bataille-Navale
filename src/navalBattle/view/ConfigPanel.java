@@ -12,7 +12,7 @@ public class ConfigPanel extends JPanel {
         JLabel lSize = new JLabel("Choisir la taille (entre 6 et 10) :");
 
         JTextField fieldSize = new JTextField(5);
-
+        JCheckBox randObs = new JCheckBox("Placement des bateau aléatoire");
         JCheckBox island = new JCheckBox("Mode île");
         JCheckBox islandSize = new JCheckBox("Île proportionnée");
         islandSize.setEnabled(false);
@@ -36,6 +36,7 @@ public class ConfigPanel extends JPanel {
 
                 gc.setUpGame(
                         size,
+                        randObs.isSelected(),
                         island.isSelected(),
                         islandSize.isSelected(),
                         iaMode.isSelected()
