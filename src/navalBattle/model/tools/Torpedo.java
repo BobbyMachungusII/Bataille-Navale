@@ -4,7 +4,11 @@ import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.Player;
 
-public class Torpedo implements Tool {
+public class Torpedo extends Tool {
+    public Torpedo()
+    {
+        super(ToolType.TORPEDO);
+    }
     @Override
     public TargetReturn target(Player offender, Grid gridVictim, Position pos)
     {

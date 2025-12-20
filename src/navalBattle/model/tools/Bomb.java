@@ -5,7 +5,8 @@ import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.Player;
 
-public class Bomb implements Tool {
+public class Bomb extends Tool {
+    public Bomb(){super(ToolType.BOMB);}
     public TargetReturn target(Player offender, Grid gridVictim, Position pos) {
         TargetReturn tr = new TargetReturn(TargetType.SHOOT);
         tr.setReturnVal(0);

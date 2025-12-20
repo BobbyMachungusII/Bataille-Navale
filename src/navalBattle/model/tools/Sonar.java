@@ -5,7 +5,8 @@ import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.Player;
 
-public class Sonar implements Tool {
+public class Sonar extends Tool {
+    public Sonar(){super(ToolType.SONAR);}
     @Override
     public TargetReturn target(Player offender, Grid gridVictim, Position pos) {
         TargetReturn tr = new TargetReturn(TargetType.SEARCH);

@@ -30,7 +30,7 @@ public abstract class Player {
 
     public void setCurrentTool(Tool tool)
     {
-        if(_tools.get(tool)>0)
+        if(_tools.get(tool.getType())!=0)
         {
             _currentTool = tool;
         }
