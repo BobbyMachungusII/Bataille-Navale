@@ -10,35 +10,36 @@ import java.awt.*;
 
 public class GridHumanObserverPanel extends JPanel implements GridObserver {
 
-    private JPanel[][] _gridCells;
+    private JPanel[][] gridCells; // tableau des cases visuelles
 
     public GridHumanObserverPanel(GameControllerClassic gc) {
 
-        int length = gc.getLengthGrid(1);
-        int width  = gc.getWidthGrid(1);
+        int rows = gc.getWidthGrid(1);    // hauteur
+        int cols = gc.getLengthGrid(1);   // largeur
 
-        setLayout(new GridLayout(length, width, 2, 2));
+        setLayout(new GridLayout(rows, cols, 2, 2));
         setBackground(new Color(20, 20, 20));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        _gridCells = new JPanel[length][width];
+        gridCells = new JPanel[rows][cols];
 
-        for (int row = 0; row < length; row++) {
-            for (int col = 0; col < width; col++) {
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
 
                 JPanel cell = new JPanel();
                 cell.setPreferredSize(new Dimension(40, 40));
                 cell.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
                 // Couleur selon le contenu
-                switch (gc.getObsTypePos(1, new Position(row + 1, col + 1))) {
+                ObstacleType type = gc.getObsTypePos(1, new Position(col + 1, row + 1)); // x=colonne, y=ligne
+                switch (type) {
                     case SHIP  -> cell.setBackground(Color.WHITE);
                     case TRAP  -> cell.setBackground(new Color(160, 60, 160)); // violet doux
                     case EARTH -> cell.setBackground(new Color(210, 140, 70)); // sable
                     case null, default -> cell.setBackground(new Color(70, 130, 180)); // eau
                 }
 
-                _gridCells[row][col] = cell;
+                gridCells[row][col] = cell;
                 add(cell);
             }
         }
@@ -48,7 +49,8 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
 
     @Override
     public void notifyHit(Position p, ObstacleType result) {
-        JPanel cell = _gridCells[p.getY() - 1][p.getX() - 1];
+        // Accès avec y=ligne, x=colonne
+        JPanel cell = gridCells[p.getY() - 1][p.getX() - 1];
 
         switch (result) {
             case WATER -> cell.setBackground(new Color(40, 40, 40));
@@ -56,7 +58,6 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
             case TRAP  -> cell.setBackground(Color.MAGENTA);
             case EARTH -> cell.setBackground(Color.GREEN);
         }
-
         cell.setEnabled(false);
     }
 }
