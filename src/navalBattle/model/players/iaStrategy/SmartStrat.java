@@ -27,7 +27,7 @@ public class SmartStrat implements IaStrategy{
     // Last targeted position
     private Position _lastTarget;
     // Position of the last succesful hit
-    private Position _lastSuccess;
+    private Position _firstSuccess;
     // Whether the boat is vertical (or horizontal)
     private boolean _searchVertical;
     // Whether the next hit should go in the other direction (for shooting boats)
@@ -58,8 +58,11 @@ public class SmartStrat implements IaStrategy{
                 System.out.println("Vertical Search");
                 // Determine next position
                 if (this._switchDir)
-                    this._lastTarget = new  Position(this._bato.getLast().getX(), this._bato.getLast().getY() + 1);
-                this._lastTarget = new Position(this._bato.getLast().getX(), this._bato.getLast().getY() - 1);
+                    this._lastTarget = new  Position(this._bato.getLast().getX(), this._bato.getLast().getY() - 1);
+                else
+                {
+                    this._lastTarget = new Position(this._bato.getLast().getX(), this._bato.getLast().getY() + 1);
+                }
             }
 
             else
@@ -67,8 +70,11 @@ public class SmartStrat implements IaStrategy{
                 System.out.println("Horizontal Search");
                 // Determine next position
                 if (this._switchDir)
+                    this._lastTarget = new Position(this._bato.getLast().getX() - 1, this._bato.getLast().getY());
+                else
+                {
                     this._lastTarget = new Position(this._bato.getLast().getX() + 1, this._bato.getLast().getY());
-                this._lastTarget = new Position(this._bato.getLast().getX() - 1, this._bato.getLast().getY());
+                }
             }
 
             System.out.println("X = " + _lastTarget.getX());
@@ -115,7 +121,7 @@ public class SmartStrat implements IaStrategy{
         for (Position pos: unavailable)
             _poi.remove(pos);
 
-        _lastSuccess = target;
+        _firstSuccess = target;
     }
 
     /*  ---------- Procedure for POI ---------- */
@@ -130,8 +136,11 @@ public class SmartStrat implements IaStrategy{
         else
         {
             // Search in the other direction from the beginning
-            _bato.add(_bato.getFirst());
-            this._switchDir = true;
+            System.out.println("Reached end of boat");
+            _bato.add(_firstSuccess);
+            System.out.println("Added coord : " + _firstSuccess.getX() + " - " + _firstSuccess.getY());
+            if (this._switchDir) this._switchDir = false;
+            else this._switchDir = true;
         }
 
         // If the boat is sunk
@@ -141,6 +150,7 @@ public class SmartStrat implements IaStrategy{
             _bato.clear();
             this._switchDir = false;
         }
+        System.out.println("Bato size : " + this._bato.size());
     }
 
     /*  ---------- Procedure for POI ---------- */
@@ -153,7 +163,7 @@ public class SmartStrat implements IaStrategy{
             // If there is more boat (length > 2)
             if (!tr.isSunk())
             {
-                _bato.add(_lastSuccess);
+                _bato.add(_firstSuccess);
                 _bato.add(_lastTarget);
                 determineDir();
             }
@@ -176,15 +186,29 @@ public class SmartStrat implements IaStrategy{
     public void determineDir()
     {
         // If the found boat positons aren't on the same X coordinate
-        if (_bato.get(0).getX() != _bato.get(1).getX())
+        if (_bato.get(0).getX() > _bato.get(1).getX())
         {
-            // Search along the X
+            // Search along the X towards the left
             this._searchVertical = false;
+            this._switchDir = true;
         }
-        else
+        if (_bato.get(0).getX() < _bato.get(1).getX())
         {
-            // Search along the Y
+            // Search along the X towards the Right
+            this._searchVertical = false;
+            this._switchDir = false;
+        }
+        if (_bato.get(0).getY() > _bato.get(1).getY())
+        {
+            // Search along the Y towards the left
             this._searchVertical = true;
+            this._switchDir = true;
+        }
+        if (_bato.get(0).getY() < _bato.get(1).getY())
+        {
+            // Search along the Y towards the Right
+            this._searchVertical = true;
+            this._switchDir = false;
         }
     }
 

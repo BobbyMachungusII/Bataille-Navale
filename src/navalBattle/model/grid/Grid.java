@@ -145,11 +145,11 @@ public class Grid
     }
     public void initIslandProp()
     {
-        int startX = (int) Math.round(_length * 0.4);
-        int endX   = (int) Math.round(_length * 0.7);
+        int startX = (int) Math.floor(_length * 0.4);
+        int endX   = (int) Math.ceil(_length * 0.8);
 
-        int startY = (int) Math.round(_width * 0.4);
-        int endY   = (int) Math.round(_width * 0.7);
+        int startY = (int) Math.floor(_width * 0.4);
+        int endY   = (int) Math.ceil(_width * 0.8);
 
         for (int i = startX; i < endX; i++) {
             for (int j = startY; j < endY; j++) {
