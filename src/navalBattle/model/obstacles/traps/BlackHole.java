@@ -1,5 +1,6 @@
 package navalBattle.model.obstacles.traps;
 
+import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.players.Player;
 
@@ -8,7 +9,8 @@ public class BlackHole extends Trap{
         super(length, width);
     }
     @Override
-    public void hit(Player offender, Position pos) {
+    public ObstacleType hit(Player offender, Position pos) {
         offender.useTool(offender,pos);
+        return _type;
     }
 }

@@ -1,6 +1,7 @@
 package navalBattle.view;
 
 import navalBattle.controller.GameControllerClassic;
+import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.GridObserver;
 
@@ -9,7 +10,7 @@ import java.awt.*;
 
 public class GridHumanObserverPanel extends JPanel implements GridObserver {
 
-    private JPanel[][] gridCells;
+    private JPanel[][] _gridCells;
 
     public GridHumanObserverPanel(GameControllerClassic gc) {
 
@@ -20,7 +21,7 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
         setBackground(new Color(20, 20, 20));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        gridCells = new JPanel[length][width];
+        _gridCells = new JPanel[length][width];
 
         for (int row = 0; row < length; row++) {
             for (int col = 0; col < width; col++) {
@@ -37,7 +38,7 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
                     case null, default -> cell.setBackground(new Color(70, 130, 180)); // eau
                 }
 
-                gridCells[row][col] = cell;
+                _gridCells[row][col] = cell;
                 add(cell);
             }
         }
@@ -46,13 +47,16 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
     }
 
     @Override
-    public void notifyHit(Position p, int result) {
-        JPanel cell = gridCells[p.getX() - 1][p.getY() - 1];
+    public void notifyHit(Position p, ObstacleType result) {
+        JPanel cell = _gridCells[p.getY() - 1][p.getX() - 1];
 
-        if (result == 0) {
-            cell.setBackground(new Color(40, 40, 40)); // raté
-        } else {
-            cell.setBackground(Color.RED); // touché
+        switch (result) {
+            case WATER -> cell.setBackground(new Color(40, 40, 40));
+            case SHIP  -> cell.setBackground(Color.RED);
+            case TRAP  -> cell.setBackground(Color.MAGENTA);
+            case EARTH -> cell.setBackground(Color.GREEN);
         }
+
+        cell.setEnabled(false);
     }
 }

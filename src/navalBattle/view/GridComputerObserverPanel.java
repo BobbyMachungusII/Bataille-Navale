@@ -1,6 +1,7 @@
 package navalBattle.view;
 
 import navalBattle.controller.GameControllerClassic;
+import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.GridObserver;
 
@@ -9,7 +10,7 @@ import java.awt.*;
 
 public class GridComputerObserverPanel extends JPanel implements GridObserver {
 
-    private JButton[][] gridButtons;
+    private JButton[][] _gridButtons;
 
     public GridComputerObserverPanel(GameControllerClassic gc, NavalBattleMainView mainFrame) {
 
@@ -20,7 +21,7 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
         setBackground(new Color(20, 20, 20));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        gridButtons = new JButton[length][width];
+        _gridButtons = new JButton[length][width];
 
         for (int row = 0; row < length; row++) {
             for (int col = 0; col < width; col++) {
@@ -28,13 +29,13 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
                 JButton cell = new JButton();
                 cell.setPreferredSize(new Dimension(40, 40));
                 cell.setFocusPainted(false);
-                cell.setBackground(new Color(70, 130, 180)); // bleu océan
+                cell.setBackground(new Color(70, 130, 180));
                 cell.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
-                Position p = new Position(row + 1, col + 1);
+                // ✅ x = colonne, y = ligne
+                Position p = new Position(col + 1, row + 1);
 
                 cell.addActionListener(e -> {
-
                     boolean isOk = false;
                     while (!isOk) {
                         isOk = gc.humanAttack(p);
@@ -52,7 +53,7 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
                     }
                 });
 
-                gridButtons[row][col] = cell;
+                _gridButtons[row][col] = cell;
                 add(cell);
             }
         }
@@ -61,15 +62,15 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
     }
 
     @Override
-    public void notifyHit(Position p, int result) {
-        JButton cell = gridButtons[p.getX() - 1][p.getY() - 1];
+    public void notifyHit(Position p, ObstacleType result) {
+        JButton cell = _gridButtons[p.getY() - 1][p.getX() - 1];
 
-        if (result == 0) {
-            cell.setBackground(new Color(40, 40, 40)); // raté
-        } else {
-            cell.setBackground(Color.RED); // touché
+        switch (result) {
+            case WATER -> cell.setBackground(new Color(40, 40, 40));
+            case SHIP  -> cell.setBackground(Color.RED);
+            case TRAP  -> cell.setBackground(Color.MAGENTA);
+            case EARTH -> cell.setBackground(Color.GREEN);
         }
-
         cell.setEnabled(false);
     }
 }

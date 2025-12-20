@@ -1,5 +1,6 @@
 package navalBattle.model.obstacles.traps;
 
+import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.players.Player;
 
@@ -8,7 +9,7 @@ public class Tornado extends Trap{
         super(length, width);
     }
     @Override
-    public void hit(Player offender, Position pos) {
-        return;
+    public ObstacleType hit(Player offender, Position pos) {
+        return _type;
     }
 }

@@ -21,8 +21,9 @@ public class Ship extends Obstacle {
     }
 
     @Override
-    public void hit(Player offender, Position pos) {
+    public ObstacleType hit(Player offender, Position pos) {
         _pv--;
+        return _type;
     }
     public boolean isDestroyed()
     {

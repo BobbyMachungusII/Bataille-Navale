@@ -102,8 +102,8 @@ public class Grid
             if (this._posObstacle.containsKey(pos)) {
                 Obstacle obs = this._posObstacle.get(pos);
                 _posHit.add(pos);
-                obs.hit(offender, pos);
-                notifyObsHit(pos,1);
+                navalBattle.model.obstacles.ObstacleType tObs = obs.hit(offender, pos);
+                notifyObsHit(pos,tObs);
                 return true;
             }
         }
@@ -111,7 +111,7 @@ public class Grid
         {
             return false;
         }
-        notifyObsHit(pos,0);
+        notifyObsHit(pos,ObstacleType.WATER);
         return false;
     }
 
@@ -133,7 +133,7 @@ public class Grid
         return null;
     }
 
-    private void notifyObsHit(Position p, int result)
+    private void notifyObsHit(Position p, ObstacleType result)
     {
         if(!fit(p))
         {
