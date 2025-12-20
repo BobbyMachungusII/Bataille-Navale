@@ -36,7 +36,7 @@ public class ConfigPanel extends JPanel {
 
                 gc.setUpGame(
                         size,
-                        randObs.isSelected(),
+                        !randObs.isSelected(),
                         island.isSelected(),
                         islandSize.isSelected(),
                         iaMode.isSelected()

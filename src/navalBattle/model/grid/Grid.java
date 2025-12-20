@@ -34,6 +34,10 @@ public class Grid
             initIsland();
         }
     }
+    public void addObserver(GridObserver obs)
+    {
+        _observers.add(obs);
+    }
     public boolean addObs(Obstacle obs, Position pos, Direction dir) {
         int length = obs.getLength();
         int width = obs.getWidth();
@@ -60,12 +64,12 @@ public class Grid
 
                 // Vérification via fit()
                 if (!fit(p)) {
-                    throw new IllegalArgumentException("Obstacle hors-grille : " + p);
+                    return false;
                 }
 
                 // Vérification collision
                 if (_posObstacle.containsKey(p)) {
-                    throw new IllegalStateException("Case déjà occupée : " + p);
+                    return false;
                 }
 
                 toOccupy.add(p);
@@ -76,6 +80,15 @@ public class Grid
             _posObstacle.put(p, obs);
         }
         return true;
+    }
+    public void addObsRand(Obstacle obs)
+    {
+        Random r = new Random();
+        boolean end = false;
+        while(!end)
+        {
+            end = addObs(obs, Position.getRandPos(_length,_width), getDirectionByInt(r.nextInt(4)));
+        }
     }
     public boolean fit(Position pos)
     {
@@ -90,9 +103,15 @@ public class Grid
                 Obstacle obs = this._posObstacle.get(pos);
                 _posHit.add(pos);
                 obs.hit(offender, pos);
+                notifyObsHit(pos,1);
                 return true;
             }
         }
+        else if (this._posHit.contains(pos) && this._posObstacle.containsKey(pos))
+        {
+            return false;
+        }
+        notifyObsHit(pos,0);
         return false;
     }
 
@@ -116,6 +135,10 @@ public class Grid
 
     private void notifyObsHit(Position p, int result)
     {
+        if(!fit(p))
+        {
+            return;
+        }
         for (GridObserver observer : _observers) {
             observer.notifyHit(p, result);
         }
@@ -142,8 +165,9 @@ public class Grid
     }
     public boolean allShipDead()
     {
-        for (Obstacle obs : _posObstacle.values()) {
-            if (obs.getObsType() == ObstacleType.SHIP && !((Ship)obs).isDestroyed()) {
+        for (Obstacle obs : this._posObstacle.values()) {
+            if (obs.getObsType() == ObstacleType.SHIP &&
+                    !((Ship) obs).isDestroyed()) {
                 return false;
             }
         }
@@ -165,5 +189,23 @@ public class Grid
     public int getWidth()
     {
         return _width;
+    }
+    public Direction getDirectionByInt(int i)
+    {
+        switch (i)
+        {
+            case 1 -> {
+                return Direction.EAST;
+            }
+            case 2 -> {
+                return Direction.SOUTH;
+            }
+            case 3 -> {
+                return Direction.WEST;
+            }
+            default -> {
+                return Direction.NORTH;
+            }
+        }
     }
 }

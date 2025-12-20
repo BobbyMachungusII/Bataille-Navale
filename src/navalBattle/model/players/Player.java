@@ -3,6 +3,7 @@ package navalBattle.model.players;
 import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
+import navalBattle.model.grid.GridObserver;
 import navalBattle.model.tools.ToolType;
 import navalBattle.model.tools.Torpedo;
 import navalBattle.model.tools.Tool;
@@ -22,7 +23,7 @@ public abstract class Player {
         _currentTool = new Torpedo();
     }
 
-    public abstract void useTool(Player victim, Position pos);
+    public abstract boolean useTool(Player victim, Position pos);
 
     public void setCurrentTool(Tool tool)
     {
@@ -31,12 +32,6 @@ public abstract class Player {
             _currentTool = tool;
         }
     }
-
-    public Tool getCurrentTool()
-    {
-        return _currentTool;
-    }
-
     public void addTool(ToolType tool)
     {
         _tools.put(tool, _tools.get(tool) + 1);
@@ -44,6 +39,10 @@ public abstract class Player {
     public boolean isDead()
     {
         return _grid.allShipDead();
+    }
+    public void addGridObserver(GridObserver obs)
+    {
+        _grid.addObserver(obs);
     }
     public ObstacleType getObsTypePos(Position p)
     {

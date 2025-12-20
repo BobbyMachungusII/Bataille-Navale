@@ -1,10 +1,13 @@
 package navalBattle.model.players;
 
-import navalBattle.model.tools.ToolType;
+import navalBattle.model.tools.*;
 
 import java.util.Hashtable;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
+import navalBattle.model.tools.Tool;
+
+import java.util.Hashtable;
 
 public class Human extends Player{
 
@@ -14,9 +17,10 @@ public class Human extends Player{
         super(g, tools);
     }
 
-    public void useTool(Player victim, Position pos)
+    public boolean useTool(Player victim, Position pos)
     {
-        _currentTool.target(this, victim.getGrid(),pos);
+        TargetReturn tr = _currentTool.target(this, victim.getGrid(),pos);
+        return tr.getReturnVal() >= 0;
         // Notify Observers!!
     }
 }

@@ -3,6 +3,8 @@ package navalBattle.model.players;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.iaStrategy.IaStrategy;
+import navalBattle.model.tools.TargetReturn;
+import navalBattle.model.tools.Tool;
 import navalBattle.model.tools.ToolType;
 
 import java.util.Hashtable;
@@ -21,8 +23,15 @@ public class Computer extends Player {
     }
 
     @Override
-    public void useTool(Player victim, Position pos)
+    public boolean useTool(Player victim, Position pos)
     {
-        strat.update(_currentTool.target(this, victim.getGrid(),pos));
+        TargetReturn tr = new TargetReturn(null);
+        tr.setReturnVal(-1);
+        while (tr.getReturnVal()==-1) {
+            pos = strat.getTarget();
+            tr = _currentTool.target(this, victim.getGrid(), pos);
+            strat.update(tr);
+        }
+        return tr.getReturnVal() >= 0;
     }
 }

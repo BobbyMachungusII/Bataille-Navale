@@ -26,6 +26,6 @@ public class Ship extends Obstacle {
     }
     public boolean isDestroyed()
     {
-        return _pv > 0;
+        return _pv <= 0;
     }
 }
