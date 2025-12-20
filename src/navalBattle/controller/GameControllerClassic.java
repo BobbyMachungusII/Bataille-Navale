@@ -2,11 +2,11 @@ package navalBattle.controller;
 
 import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
-import navalBattle.model.grid.Direction;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.grid.GridObserver;
 import navalBattle.model.players.Computer;
 import navalBattle.model.players.Human;
+import navalBattle.model.players.HumanObserver;
 import navalBattle.model.players.Player;
 import navalBattle.model.players.iaStrategy.RandStrat;
 import navalBattle.model.players.iaStrategy.SmartStrat;
@@ -18,8 +18,8 @@ import java.util.Hashtable;
 import java.util.Random;
 
 public class GameControllerClassic {
-    private Player _j1;
-    private Player _j2;
+    private Human _j1;
+    private Computer _j2;
     public GameControllerClassic()
     {
     }
@@ -150,5 +150,9 @@ public class GameControllerClassic {
             case 1 -> _j1.addGridObserver(obs);
             case 2 -> _j2.addGridObserver(obs);
         }
+    }
+    public void addHumanObserver(HumanObserver obs)
+    {
+        _j1.addHumanObs(obs);
     }
 }

@@ -32,6 +32,7 @@ public class Computer extends Player {
             tr = _currentTool.target(this, victim.getGrid(), pos);
             strat.update(tr);
         }
+        decrementTool();
         return tr.getReturnVal() >= 0;
     }
 }

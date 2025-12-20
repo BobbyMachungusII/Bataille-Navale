@@ -26,7 +26,7 @@ public class Grid
         this._posObstacle = new HashMap<>();
         this._posHit = new ArrayList<>();
         this._observers = new ArrayList<>();
-        if(islandMode && islandSize)
+        if(islandSize)
         {
             initIslandProp();
         }
@@ -145,21 +145,29 @@ public class Grid
     }
     public void initIslandProp()
     {
-        for (int i = round(_length/100 * 40) ; i < round(_length/100 * 70) ; i++)
-        {
-            for (int j = round(_width/100 * 40) ; j < round(_width/100 * 70) ; j++)
-            {
+        int startX = (int) Math.round(_length * 0.4);
+        int endX   = (int) Math.round(_length * 0.7);
+
+        int startY = (int) Math.round(_width * 0.4);
+        int endY   = (int) Math.round(_width * 0.7);
+
+        for (int i = startX; i < endX; i++) {
+            for (int j = startY; j < endY; j++) {
                 addObs(new Earth(1,1), new Position(i,j), Direction.NORTH);
             }
         }
     }
     public void initIsland()
     {
-        for (int i = round(_length/100 * 40) ; i < round(_length/100 * 70) ; i++)
-        {
-            for (int j = round(_width/100 * 40) ; j < round(_width/100 * 70) ; j++)
-            {
-                addObs(new Earth(1,1), new Position(i,j), Direction.NORTH);
+        int islandSize = 4;
+
+        // position de départ pour centrer l'île
+        int startX = (_length / 2) - (islandSize / 2);
+        int startY = (_width / 2) - (islandSize / 2);
+
+        for (int x = startX; x < startX + islandSize; x++) {
+            for (int y = startY; y < startY + islandSize; y++) {
+                addObs(new Earth(1, 1), new Position(x, y), Direction.NORTH);
             }
         }
     }

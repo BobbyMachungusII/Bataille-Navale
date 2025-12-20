@@ -34,7 +34,21 @@ public abstract class Player {
     }
     public void addTool(ToolType tool)
     {
-        _tools.put(tool, _tools.get(tool) + 1);
+        if(tool != ToolType.TORPEDO && tool != null) {
+            _tools.put(tool, _tools.get(tool) + 1);
+        }
+    }
+    public void decrementTool()
+    {
+        ToolType t = _currentTool.getType();
+        if(t != ToolType.TORPEDO)
+        {
+            _tools.put(t, _tools.get(t) - 1);
+            if(_tools.get(t) == 0)
+            {
+                _currentTool = new Torpedo();
+            }
+        }
     }
     public boolean isDead()
     {

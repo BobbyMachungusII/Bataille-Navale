@@ -21,7 +21,8 @@ public class ToolPanel extends JPanel implements HumanObserver {
     private JRadioButton bSonar;
 
     public ToolPanel(GameControllerClassic gc) {
-        this.setPreferredSize(new Dimension( 400, 400));
+        gc.addHumanObserver(this);
+        this.setPreferredSize(new Dimension( 100, 200));
         this.setLayout(new GridLayout(3, 2, 5, 5));
 
         // Boutons
@@ -74,9 +75,18 @@ public class ToolPanel extends JPanel implements HumanObserver {
             }
         }
     }
-
     @Override
     public void notifyAddTool(ToolType tool, int newValue) {
         updateTool(tool, newValue);
+    }
+
+    @Override
+    public void notifyDecrement(ToolType oldToolSelected, int newValue, ToolType newToolSelected) {
+        updateTool(oldToolSelected, newValue);
+        if(oldToolSelected != newToolSelected)
+        {
+            bTorpedo.setSelected(true);
+            bTorpedo.doClick();
+        }
     }
 }
