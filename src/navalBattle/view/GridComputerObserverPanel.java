@@ -8,53 +8,68 @@ import javax.swing.*;
 import java.awt.*;
 
 public class GridComputerObserverPanel extends JPanel implements GridObserver {
-    private JButton[][] _gridButtons; // tableau des boutons
+
+    private JButton[][] gridButtons;
 
     public GridComputerObserverPanel(GameControllerClassic gc, NavalBattleMainView mainFrame) {
 
-        this.setPreferredSize(new Dimension( 40, 40));
-        int length = gc.getLengthGrid(2), width = gc.getWidthGrid(2);
-        // INITIALISATION DU TABLEAU DE BOUTONS
-        _gridButtons = new JButton[length][width];
+        int length = gc.getLengthGrid(2);
+        int width  = gc.getWidthGrid(2);
 
-        this.setLayout(new GridLayout(length, width));
+        setLayout(new GridLayout(length, width, 2, 2));
+        setBackground(new Color(20, 20, 20));
+        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // CREATION DES BOUTONS
+        gridButtons = new JButton[length][width];
+
         for (int row = 0; row < length; row++) {
             for (int col = 0; col < width; col++) {
+
                 JButton cell = new JButton();
                 cell.setPreferredSize(new Dimension(40, 40));
-                cell.setBackground(Color.CYAN);
+                cell.setFocusPainted(false);
+                cell.setBackground(new Color(70, 130, 180)); // bleu océan
+                cell.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
-                //action sur clic
-                Position p = new Position(row+1,col+1);
+                Position p = new Position(row + 1, col + 1);
+
                 cell.addActionListener(e -> {
+
                     boolean isOk = false;
-                    while(!isOk)
-                    {
+                    while (!isOk) {
                         isOk = gc.humanAttack(p);
                     }
-                    if(gc.onePlayerLoose()){ mainFrame.showEnd();}
+
+                    if (gc.onePlayerLoose()) {
+                        mainFrame.showEnd();
+                        return;
+                    }
+
                     gc.computerAttack();
-                    if(gc.onePlayerLoose()){ mainFrame.showEnd();}
+
+                    if (gc.onePlayerLoose()) {
+                        mainFrame.showEnd();
+                    }
                 });
-                _gridButtons[row][col] = cell;
-                this.add(cell);
+
+                gridButtons[row][col] = cell;
+                add(cell);
             }
         }
-        gc.addGridObserver(2,this);
+
+        gc.addGridObserver(2, this);
     }
+
     @Override
     public void notifyHit(Position p, int result) {
-        if(result == 0)
-        {
-            _gridButtons[p.getX()-1][p.getY()-1].setBackground(Color.BLACK);
-            _gridButtons[p.getX()-1][p.getY()-1].setEnabled(false);
+        JButton cell = gridButtons[p.getX() - 1][p.getY() - 1];
+
+        if (result == 0) {
+            cell.setBackground(new Color(40, 40, 40)); // raté
+        } else {
+            cell.setBackground(Color.RED); // touché
         }
-        else
-        {
-            _gridButtons[p.getX()-1][p.getY()-1].setBackground(Color.RED);
-            _gridButtons[p.getX()-1][p.getY()-1].setEnabled(false);
-        }
+
+        cell.setEnabled(false);
     }
 }

@@ -7,7 +7,6 @@ import navalBattle.model.grid.GridObserver;
 import navalBattle.model.players.Computer;
 import navalBattle.model.players.Human;
 import navalBattle.model.players.HumanObserver;
-import navalBattle.model.players.Player;
 import navalBattle.model.players.iaStrategy.RandStrat;
 import navalBattle.model.players.iaStrategy.SmartStrat;
 import navalBattle.model.obstacles.ship.ShipFactory;
@@ -15,7 +14,6 @@ import navalBattle.model.tools.*;
 import navalBattle.model.obstacles.traps.BlackHole;
 
 import java.util.Hashtable;
-import java.util.Random;
 
 public class GameControllerClassic {
     private Human _j1;

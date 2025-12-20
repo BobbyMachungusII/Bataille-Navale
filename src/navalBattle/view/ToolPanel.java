@@ -2,10 +2,7 @@ package navalBattle.view;
 
 import navalBattle.controller.GameControllerClassic;
 import navalBattle.model.players.HumanObserver;
-import navalBattle.model.tools.Bomb;
-import navalBattle.model.tools.Sonar;
-import navalBattle.model.tools.ToolType;
-import navalBattle.model.tools.Torpedo;
+import navalBattle.model.tools.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,14 +18,24 @@ public class ToolPanel extends JPanel implements HumanObserver {
     private JRadioButton bSonar;
 
     public ToolPanel(GameControllerClassic gc) {
-        gc.addHumanObserver(this);
-        this.setPreferredSize(new Dimension( 100, 200));
-        this.setLayout(new GridLayout(3, 2, 5, 5));
 
-        // Boutons
-        bTorpedo = new JRadioButton("Torpille");
-        bBomb    = new JRadioButton("Bombe");
-        bSonar   = new JRadioButton("Sonar");
+        gc.addHumanObserver(this);
+
+        setPreferredSize(new Dimension(180, 180));
+        setLayout(new GridLayout(3, 2, 8, 8));
+        setBackground(new Color(20, 20, 20));
+        setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(Color.GRAY),
+                "Armes",
+                0, 0,
+                new Font("Arial", Font.BOLD, 14),
+                Color.WHITE
+        ));
+
+        // Boutons radio stylés
+        bTorpedo = createRadio("Torpille");
+        bBomb    = createRadio("Bombe");
+        bSonar   = createRadio("Sonar");
 
         bTorpedo.addActionListener(e -> gc.playerSetTool(new Torpedo()));
         bBomb.addActionListener(e -> gc.playerSetTool(new Bomb()));
@@ -39,29 +46,46 @@ public class ToolPanel extends JPanel implements HumanObserver {
         group.add(bBomb);
         group.add(bSonar);
 
-        // Labels
-        lTorpedo = new JLabel();
-        lBomb    = new JLabel();
-        lSonar   = new JLabel();
+        // Labels quantité
+        lTorpedo = createLabel("∞");
+        lBomb    = createLabel();
+        lSonar   = createLabel();
 
         // Initialisation
-        lTorpedo.setText("∞");
-        bTorpedo.setEnabled(true);
-        updateTool(ToolType.BOMB,    gc.getNbTool(1, ToolType.BOMB));
-        updateTool(ToolType.SONAR,   gc.getNbTool(1, ToolType.SONAR));
+        updateTool(ToolType.BOMB,  gc.getNbTool(1, ToolType.BOMB));
+        updateTool(ToolType.SONAR, gc.getNbTool(1, ToolType.SONAR));
 
         // Ajout au panel
-        this.add(bTorpedo);
-        this.add(lTorpedo);
-
-        this.add(bBomb);
-        this.add(lBomb);
-
-        this.add(bSonar);
-        this.add(lSonar);
+        add(bTorpedo); add(lTorpedo);
+        add(bBomb);    add(lBomb);
+        add(bSonar);   add(lSonar);
 
         bTorpedo.doClick();
     }
+
+    /* ---------- STYLE ---------- */
+
+    private JRadioButton createRadio(String text) {
+        JRadioButton b = new JRadioButton(text);
+        b.setForeground(Color.WHITE);
+        b.setBackground(new Color(30, 30, 30));
+        b.setFocusPainted(false);
+        b.setFont(new Font("Arial", Font.BOLD, 12));
+        return b;
+    }
+
+    private JLabel createLabel() {
+        return createLabel("x 0");
+    }
+
+    private JLabel createLabel(String txt) {
+        JLabel l = new JLabel(txt, SwingConstants.RIGHT);
+        l.setForeground(Color.LIGHT_GRAY);
+        l.setFont(new Font("Arial", Font.PLAIN, 12));
+        return l;
+    }
+
+    /* ---------- LOGIQUE ---------- */
 
     private void updateTool(ToolType tool, int value) {
         switch (tool) {
@@ -74,7 +98,9 @@ public class ToolPanel extends JPanel implements HumanObserver {
                 bSonar.setEnabled(value > 0);
             }
         }
+        repaint();
     }
+
     @Override
     public void notifyAddTool(ToolType tool, int newValue) {
         updateTool(tool, newValue);
@@ -83,8 +109,8 @@ public class ToolPanel extends JPanel implements HumanObserver {
     @Override
     public void notifyDecrement(ToolType oldToolSelected, int newValue, ToolType newToolSelected) {
         updateTool(oldToolSelected, newValue);
-        if(oldToolSelected != newToolSelected)
-        {
+
+        if (oldToolSelected != newToolSelected) {
             bTorpedo.setSelected(true);
             bTorpedo.doClick();
         }

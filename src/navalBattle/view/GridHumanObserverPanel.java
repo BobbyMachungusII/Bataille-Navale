@@ -9,52 +9,50 @@ import java.awt.*;
 
 public class GridHumanObserverPanel extends JPanel implements GridObserver {
 
-    private JPanel[][] _gridCells; // tableau des cases visuelles
+    private JPanel[][] gridCells;
 
     public GridHumanObserverPanel(GameControllerClassic gc) {
-        this.setPreferredSize(new Dimension( 40, 40));
 
-        int length = gc.getLengthGrid(1), width = gc.getWidthGrid(1);
+        int length = gc.getLengthGrid(1);
+        int width  = gc.getWidthGrid(1);
 
-        this.setLayout(new GridLayout(length, width));
+        setLayout(new GridLayout(length, width, 2, 2));
+        setBackground(new Color(20, 20, 20));
+        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // INITIALISATION DU TABLEAU DE BOUTONS
-        _gridCells = new JPanel[length][width];
+        gridCells = new JPanel[length][width];
 
-        // CREATION DES CASES VISUELLES
         for (int row = 0; row < length; row++) {
             for (int col = 0; col < width; col++) {
+
                 JPanel cell = new JPanel();
-
-                // taille standard des cases (modulable)
                 cell.setPreferredSize(new Dimension(40, 40));
-
-                // couleur initiale
-                switch (gc.getObsTypePos(1,new Position(row,col)))
-                {
-                    case SHIP -> cell.setBackground(Color.white);
-                    case TRAP -> cell.setBackground(Color.MAGENTA);
-                    case EARTH -> cell.setBackground(Color.ORANGE);
-                    case null, default -> cell.setBackground(Color.CYAN);
-                }
                 cell.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
-                _gridCells[row][col] = cell;
-                this.add(cell);
+                // Couleur selon le contenu
+                switch (gc.getObsTypePos(1, new Position(row + 1, col + 1))) {
+                    case SHIP  -> cell.setBackground(Color.WHITE);
+                    case TRAP  -> cell.setBackground(new Color(160, 60, 160)); // violet doux
+                    case EARTH -> cell.setBackground(new Color(210, 140, 70)); // sable
+                    case null, default -> cell.setBackground(new Color(70, 130, 180)); // eau
+                }
+
+                gridCells[row][col] = cell;
+                add(cell);
             }
         }
-        gc.addGridObserver(1,this);
+
+        gc.addGridObserver(1, this);
     }
 
     @Override
     public void notifyHit(Position p, int result) {
-        if(result ==0)
-        {
-            _gridCells[p.getX()][p.getY()].setBackground(Color.BLACK);
-        }
-        else
-        {
-            _gridCells[p.getX()][p.getY()].setBackground(Color.RED);
+        JPanel cell = gridCells[p.getX() - 1][p.getY() - 1];
+
+        if (result == 0) {
+            cell.setBackground(new Color(40, 40, 40)); // raté
+        } else {
+            cell.setBackground(Color.RED); // touché
         }
     }
 }
