@@ -34,7 +34,7 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
                     case SHIP -> cell.setBackground(Color.BLACK);
                     case TRAP -> cell.setBackground(Color.MAGENTA);
                     case EARTH -> cell.setBackground(Color.ORANGE);
-                    default -> cell.setBackground(Color.CYAN);
+                    case null, default -> cell.setBackground(Color.CYAN);
                 }
                 cell.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 

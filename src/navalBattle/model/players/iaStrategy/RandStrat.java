@@ -12,13 +12,9 @@ public class RandStrat implements IaStrategy{
 
     private ArrayList<Position> _available = new ArrayList<Position>();
     private Position _lastTarget;
-    private int gridLenth;
-    private int gridWidth;
     private Random rand = new Random();
 
-    public RandStrat(Player player){
-        this.gridLenth = player.getLengthGrid();
-        this.gridWidth = player.getWidthGrid();
+    public RandStrat(int gridLenth, int gridWidth){
         for (int i = 0; i < gridLenth; i++){
             for(int j = 0; j < gridWidth; j++){
                 _available.add(new Position(i, j));

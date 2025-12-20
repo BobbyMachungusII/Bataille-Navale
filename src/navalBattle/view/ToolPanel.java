@@ -2,7 +2,10 @@ package navalBattle.view;
 
 import navalBattle.controller.GameControllerClassic;
 import navalBattle.model.players.HumanObserver;
+import navalBattle.model.tools.Bomb;
+import navalBattle.model.tools.Sonar;
 import navalBattle.model.tools.ToolType;
+import navalBattle.model.tools.Torpedo;
 
 import javax.swing.*;
 import java.awt.*;
@@ -26,9 +29,9 @@ public class ToolPanel extends JPanel implements HumanObserver {
         bBomb    = new JRadioButton("Bombe");
         bSonar   = new JRadioButton("Sonar");
 
-        bTorpedo.addActionListener(e -> gc.playerSetTool(ToolType.TORPEDO));
-        bBomb.addActionListener(e -> gc.playerSetTool(ToolType.BOMB));
-        bSonar.addActionListener(e -> gc.playerSetTool(ToolType.SONAR));
+        bTorpedo.addActionListener(e -> gc.playerSetTool(new Torpedo()));
+        bBomb.addActionListener(e -> gc.playerSetTool(new Bomb()));
+        bSonar.addActionListener(e -> gc.playerSetTool(new Sonar()));
 
         ButtonGroup group = new ButtonGroup();
         group.add(bTorpedo);
@@ -41,7 +44,8 @@ public class ToolPanel extends JPanel implements HumanObserver {
         lSonar   = new JLabel();
 
         // Initialisation
-        updateTool(ToolType.TORPEDO, gc.getNbTool(1, ToolType.TORPEDO));
+        lTorpedo.setText("∞");
+        bTorpedo.setEnabled(true);
         updateTool(ToolType.BOMB,    gc.getNbTool(1, ToolType.BOMB));
         updateTool(ToolType.SONAR,   gc.getNbTool(1, ToolType.SONAR));
 
@@ -54,14 +58,12 @@ public class ToolPanel extends JPanel implements HumanObserver {
 
         this.add(bSonar);
         this.add(lSonar);
+
+        bTorpedo.doClick();
     }
 
     private void updateTool(ToolType tool, int value) {
         switch (tool) {
-            case TORPEDO -> {
-                lTorpedo.setText("x " + value);
-                bTorpedo.setEnabled(value > 0);
-            }
             case BOMB -> {
                 lBomb.setText("x " + value);
                 bBomb.setEnabled(value > 0);

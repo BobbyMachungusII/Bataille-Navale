@@ -2,32 +2,28 @@ package navalBattle.controller;
 
 import navalBattle.model.ObstacleType;
 import navalBattle.model.Position;
+import navalBattle.model.players.Computer;
+import navalBattle.model.players.Human;
 import navalBattle.model.players.Player;
-import navalBattle.model.tools.Bomb;
-import navalBattle.model.tools.Sonar;
-import navalBattle.model.tools.ToolType;
-import navalBattle.model.tools.Torpedo;
+import navalBattle.model.players.iaStrategy.RandStrat;
+import navalBattle.model.players.iaStrategy.SmartStrat;
+import navalBattle.model.tools.*;
+
+import java.util.Hashtable;
 
 public class GameControllerClassic {
     private Player _j1;
     private Player _j2;
-    public GameControllerClassic(Player j1, Player j2)
+    public GameControllerClassic()
     {
-        _j1 = j1;
-        _j2 = j2;
     }
     public void playerAttack(Position p)
     {
         _j1.useTool(_j2, p);
     }
-    public void playerSetTool(ToolType t)
+    public void playerSetTool(Tool t)
     {
-        switch (t)
-        {
-            case TORPEDO -> _j1.setCurrentTool(new Torpedo());
-            case BOMB -> _j1.setCurrentTool(new Bomb());
-            case SONAR ->  _j1.setCurrentTool(new Sonar());
-        }
+        _j1.setCurrentTool(t);
     }
     public int getLengthGrid(int player)
     {
@@ -89,7 +85,18 @@ public class GameControllerClassic {
     }
     public void setUpGame(int gridSize, boolean islandMode, boolean islandSize, boolean iaSmart)
     {
+        Hashtable<ToolType,Integer> tools = new Hashtable<>();
+        tools.put(ToolType.TORPEDO,-1);
+        tools.put(ToolType.BOMB,1);
+        tools.put(ToolType.SONAR,1);
 
+        _j1 = new Human(gridSize,gridSize, tools,islandMode,islandSize);
+        if(iaSmart) {
+            _j2 = new Computer(gridSize,gridSize, tools,islandMode,islandSize, new SmartStrat(gridSize,gridSize));
+        }
+        else {
+            _j2 = new Computer(gridSize,gridSize, tools,islandMode,islandSize, new RandStrat(gridSize,gridSize));
+        }
     }
     public boolean onePlayerLoose()
     {

@@ -13,14 +13,10 @@ public class SmartStrat implements IaStrategy{
     private ArrayList<Position> _available = new ArrayList<Position>();
     private ArrayList<Position> _poi = new ArrayList<Position>();
     private int _sonarRes = 0;
-    private int gridLenth;
-    private int gridWidth;
     private Random rand = new Random();
     private Position _lastTarget;
 
-    public SmartStrat(Player player){
-        this.gridLenth = player.getLengthGrid();
-        this.gridWidth = player.getWidthGrid();
+    public SmartStrat(int gridLenth, int gridWidth){
         for (int i = 0; i < gridLenth; i++){
             for(int j = 0; j < gridWidth; j++){
                 _available.add(new Position(i, j));

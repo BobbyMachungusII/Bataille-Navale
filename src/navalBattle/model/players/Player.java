@@ -15,7 +15,7 @@ public abstract class Player {
     protected Grid _grid;
     protected Dictionary<ToolType, Integer> _tools;
     protected Tool _currentTool;
-    public Player(int gridLength, int gridWidth, Hashtable<ToolType, Integer> tools, boolean island)
+    public Player(int gridLength, int gridWidth, Hashtable<ToolType, Integer> tools, boolean island, boolean islandSize)
     {
         _grid = new Grid(gridLength,gridWidth);
         _tools = tools; // Change selon le mode de jeu (Tout les armes en mode normal, que les torpilles en mode île)

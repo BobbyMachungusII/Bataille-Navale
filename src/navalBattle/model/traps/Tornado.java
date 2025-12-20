@@ -5,8 +5,8 @@ import navalBattle.model.Position;
 import navalBattle.model.players.Player;
 
 public class Tornado extends Trap{
-    public Tornado(ObstacleType t, int length, int width) {
-        super(t, length, width);
+    public Tornado(int length, int width) {
+        super(length, width);
     }
     @Override
     public void hit(Player offender, Position pos) {
