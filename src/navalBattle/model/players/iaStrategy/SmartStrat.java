@@ -39,8 +39,8 @@ public class SmartStrat implements IaStrategy{
 
     /*  ---------- Constructor ---------- */
     public SmartStrat(int gridLenth, int gridWidth){
-        for (int i = 0; i < gridLenth; i++){
-            for(int j = 0; j < gridWidth; j++){
+        for (int i = 1; i < gridLenth; i++){
+            for(int j = 1; j < gridWidth; j++){
                 _available.add(new Position(i, j));
             }
         }
@@ -48,53 +48,74 @@ public class SmartStrat implements IaStrategy{
 
     /*  ---------- Obtain the next hit target ---------- */
     public Position getTarget() {
+        System.out.println("Searching for position");
         // Look for Boats first
         if (!this._bato.isEmpty()) {
             // If the boat is vertical
+            System.out.println("Picking Boat");
             if (this._searchVertical)
             {
+                System.out.println("Vertical Search");
                 // Determine next position
                 if (this._switchDir)
-                    return new Position(this._bato.getLast().getX(), this._bato.getLast().getY() - 1);
-                return new Position(this._bato.getLast().getX(), this._bato.getLast().getY() + 1);
+                    this._lastTarget = new  Position(this._bato.getLast().getX(), this._bato.getLast().getY() + 1);
+                this._lastTarget = new Position(this._bato.getLast().getX(), this._bato.getLast().getY() - 1);
             }
+
             else
             {
+                System.out.println("Horizontal Search");
                 // Determine next position
                 if (this._switchDir)
-                    return new Position(this._bato.getLast().getX() - 1, this._bato.getLast().getY());
-                return new Position(this._bato.getLast().getX() + 1, this._bato.getLast().getY());
+                    this._lastTarget = new Position(this._bato.getLast().getX() + 1, this._bato.getLast().getY());
+                this._lastTarget = new Position(this._bato.getLast().getX() - 1, this._bato.getLast().getY());
             }
+
+            System.out.println("X = " + _lastTarget.getX());
+            System.out.println("Y = " + _lastTarget.getY());
+            return this._lastTarget;
         }
+        System.out.println("No found boats");
         // Search POI second
         if (!this._poi.isEmpty())
         {
-            return this._poi.getFirst();
+            System.out.println("Picking POI");
+            System.out.println(_poi.size());
+            this._lastTarget = this._poi.getFirst();
+
+            System.out.println("X = " + _lastTarget.getX());
+            System.out.println("Y = " + _lastTarget.getY());
+            return this._lastTarget;
         }
+        System.out.println("No Points of Interest");
 
         // Pick randomly instead
         int i =  rand.nextInt(_available.size());
-        _lastTarget = _available.get(i);
-        return _lastTarget;
-    }
+        System.out.println("Picking Random Position");
+        this._lastTarget = _available.get(i);
 
-    /*
-    public Position getTarget() {
-        int i =  rand.nextInt(_available.size());
-        _lastTarget = _available.get(i);
-        return _lastTarget;
+        System.out.println("X = " + _lastTarget.getX());
+        System.out.println("Y = " + _lastTarget.getY());
+        return this._lastTarget;
     }
-     */
 
 
     /*  ---------- Add Point of Interest ---------- */
     public void poiAdd(Position target)
     {
-        _poi.add(_lastTarget);
-        _poi.add(new Position(_lastTarget.getX()+1, _lastTarget.getY()));
-        _poi.add(new Position(_lastTarget.getX()-1, _lastTarget.getY()));
-        _poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()+1));
-        _poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()+1));
+        this._poi.add(new Position(_lastTarget.getX()+1, _lastTarget.getY()));
+        this._poi.add(new Position(_lastTarget.getX()-1, _lastTarget.getY()));
+        this._poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()+1));
+        this._poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()-1));
+
+        ArrayList<Position> unavailable = new ArrayList<Position>();
+        for (Position pos: this._poi)
+            if (!this._available.contains(pos))
+                unavailable.add(pos);
+        for (Position pos: unavailable)
+            _poi.remove(pos);
+
+        _lastSuccess = target;
     }
 
     /*  ---------- Procedure for POI ---------- */
@@ -129,9 +150,13 @@ public class SmartStrat implements IaStrategy{
         if (tr.getReturnVal() > 0)
         {
             _poi.clear();
-            _bato.add(_lastSuccess);
-            _bato.add(_lastTarget);
-            determineDir();
+            // If there is more boat (length > 2)
+            if (!tr.isSunk())
+            {
+                _bato.add(_lastSuccess);
+                _bato.add(_lastTarget);
+                determineDir();
+            }
         }
         _poi.remove(_lastTarget);
     }
@@ -142,6 +167,7 @@ public class SmartStrat implements IaStrategy{
         // If the shot landed
         if (tr.getReturnVal() > 0)
         {
+            System.out.println("Shot landed, POI generation");
             poiAdd(_lastTarget);
         }
     }
@@ -155,8 +181,11 @@ public class SmartStrat implements IaStrategy{
             // Search along the X
             this._searchVertical = false;
         }
-        // Search along the Y
-        this._searchVertical = true;
+        else
+        {
+            // Search along the Y
+            this._searchVertical = true;
+        }
     }
 
     /*  ---------- Updating the Arrays ---------- */
@@ -187,12 +216,6 @@ public class SmartStrat implements IaStrategy{
                     randProc(tr);
                 }
             }
-        }
-
-        // Procedure for SEARCH (Sonar)
-        if (tr.getType() == TargetType.SHOOT)
-        {
-            poiAdd(_lastTarget);
         }
 
         // Target becomes no longer available
