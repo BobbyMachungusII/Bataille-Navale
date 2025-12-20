@@ -1,13 +1,12 @@
 package navalBattle.model.grid;
 
-import navalBattle.model.Earth;
-import navalBattle.model.Obstacle;
-import navalBattle.model.ObstacleType;
-import navalBattle.model.Position;
+import navalBattle.model.obstacles.Earth;
+import navalBattle.model.obstacles.Obstacle;
+import navalBattle.model.obstacles.ObstacleType;
+import navalBattle.model.obstacles.Position;
 import navalBattle.model.players.Player;
-import navalBattle.model.ship.Ship;
+import navalBattle.model.obstacles.ship.Ship;
 
-import java.security.Key;
 import java.util.*;
 import java.util.function.BiFunction;
 
@@ -150,6 +149,15 @@ public class Grid
         }
         return true;
     }
+
+    public boolean shipDead(Position pos)
+    {
+        if (_posObstacle.get(pos).getObsType() == ObstacleType.SHIP && !((Ship)_posObstacle.get(pos)).isDestroyed()) {
+            return false;
+        }
+        return true;
+    }
+
     public int getLength()
     {
         return _length;

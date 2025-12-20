@@ -1,4 +1,4 @@
-package navalBattle.model;
+package navalBattle.model.obstacles;
 
 import navalBattle.model.players.Player;
 

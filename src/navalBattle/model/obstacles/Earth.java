@@ -1,7 +1,6 @@
-package navalBattle.model;
+package navalBattle.model.obstacles;
 
 import navalBattle.model.players.Player;
-import navalBattle.model.tools.Tool;
 import navalBattle.model.tools.ToolType;
 
 public class Earth extends Obstacle{

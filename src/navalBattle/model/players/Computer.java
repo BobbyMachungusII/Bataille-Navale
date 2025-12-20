@@ -1,9 +1,8 @@
 package navalBattle.model.players;
 
-import navalBattle.model.Position;
+import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.iaStrategy.IaStrategy;
-import navalBattle.model.tools.Tool;
 import navalBattle.model.tools.ToolType;
 
 import java.util.Hashtable;
@@ -16,13 +15,14 @@ public class Computer extends Player {
         this.strat = strat;
     }
 
-    public void useTool(Player victim) {
+    public void useTool(Player victim)
+    {
         this.useTool(victim, strat.getTarget());
     }
 
     @Override
     public void useTool(Player victim, Position pos)
     {
-        _currentTool.target(this, victim.getGrid(),pos);
+        strat.update(_currentTool.target(this, victim.getGrid(),pos));
     }
 }

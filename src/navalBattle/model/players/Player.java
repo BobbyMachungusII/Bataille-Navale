@@ -1,7 +1,7 @@
 package navalBattle.model.players;
 
-import navalBattle.model.ObstacleType;
-import navalBattle.model.Position;
+import navalBattle.model.obstacles.ObstacleType;
+import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.tools.ToolType;
 import navalBattle.model.tools.Torpedo;

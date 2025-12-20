@@ -1,8 +1,7 @@
 package navalBattle.view;
 
 import navalBattle.controller.GameControllerClassic;
-import navalBattle.model.ObstacleType;
-import navalBattle.model.Position;
+import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.GridObserver;
 
 import javax.swing.*;

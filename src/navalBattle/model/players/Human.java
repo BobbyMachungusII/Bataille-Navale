@@ -1,15 +1,10 @@
 package navalBattle.model.players;
 
-import navalBattle.model.tools.Tool;
 import navalBattle.model.tools.ToolType;
 
 import java.util.Hashtable;
-import navalBattle.model.Position;
+import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
-import navalBattle.model.tools.Tool;
-import navalBattle.model.tools.Torpedo;
-
-import java.util.Hashtable;
 
 public class Human extends Player{
 

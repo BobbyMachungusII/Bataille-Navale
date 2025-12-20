@@ -3,6 +3,7 @@ package navalBattle.model.tools;
 public class TargetReturn {
     private int _returnVal ;
     private TargetType _type ;
+    private boolean _sunk = false;
 
     public TargetReturn(TargetType type) {
         this._type = type;
@@ -24,21 +25,12 @@ public class TargetReturn {
         return this._type;
     }
 
-    /*
+    public boolean isSunk(){
+        return this._sunk;
+    }
 
-    _type = SHOOT :
-
-        _returnVal :
-        -1 - ERR
-        0 - Raté
-        n - Nombre de touches
-
-    _type = SEARCH :
-
-        _returnVal :
-        -1 - ERR
-        0 - Rien
-        n - Nbr de bateaux trouvé
-
-     */
+    public void setSunk(boolean sunk)
+    {
+        this._sunk = sunk;
+    }
 }

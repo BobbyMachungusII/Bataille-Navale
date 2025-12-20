@@ -1,4 +1,4 @@
-package navalBattle.model;
+package navalBattle.model.obstacles;
 
 import java.util.Random;
 

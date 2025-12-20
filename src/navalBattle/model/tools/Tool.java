@@ -1,6 +1,6 @@
 package navalBattle.model.tools;
 
-import navalBattle.model.Position;
+import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.Player;
 
