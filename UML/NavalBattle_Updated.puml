@@ -8,16 +8,16 @@ package navalBattle {
         
         '===== POSITION =====
         class Position {
-            -_x : int
-            -_y : int
-            +<<create>>Position(x : int, y : int)
-            +getX() : int
-            +getY() : int
-            +{static}getRandPos(maxX : int, maxY : int) : Position
+            -_x : Integer
+            -_y : Integer
+            +<<create>>Position(x : Integer, y : Integer)
+            +getX() : Integer
+            +getY() : Integer
+            +{static}getRandPos(maxX : Integer, maxY : Integer) : Position
             +addX(i : int)
             +addY(i : int)
             +equals(o : Object) : boolean
-            +hashCode() : int
+            +hashCode() : Integer
         }
         
         '===== GRID PACKAGE =====
@@ -31,35 +31,32 @@ package navalBattle {
             }
             
             class Grid {
-                -_length : int
-                -_width : int
-                -_posObstacle : HashMap<Position, Obstacle>
-                -_posHit : ArrayList<Position>
-                -_observers : ArrayList<GridObserver>
-                +<<create>>Grid(length : int, width : int, islandMode : boolean, islandSize : boolean)
+                -_length : Integer
+                -_width : Integer
+                +<<create>>Grid(length : Integer, width : Integer, islandMode : boolean, islandSize : boolean)
                 +addObserver(obs : GridObserver)
                 +addObs(obs : Obstacle, pos : Position, dir : Direction) : boolean
                 +addObsRand(obs : Obstacle)
                 +fit(pos : Position) : boolean
                 +hit(offender : Player, pos : Position) : boolean
-                +search(pos : Position) : int
+                +search(pos : Position) : Integer
                 +getTypeObsPos(p : Position) : ObstacleType
                 +initIslandProp()
                 +initIsland()
                 -addTool(t : ToolType, islandPosition : Position)
                 +allShipDead() : boolean
                 +shipDead(pos : Position) : boolean
-                +getLength() : int
-                +getWidth() : int
+                +getLength() : Integer
+                +getWidth() : Integer
                 +getDirectionByInt(i : int) : Direction
                 +haveAllSubMarinDestroy() : boolean
                 -notifyObsHit(p : Position, result : ObstacleType)
-                -notifySearch(p : Position, result : int)
+                -notifySearch(p : Position, result : Integer)
             }
             
             Interface GridObserver {
                 +notifyHit(p : Position, result : ObstacleType)
-                +notifySearch(p : Position, result : int)
+                +notifySearch(p : Position, result : Integer)
             }
         }
         
@@ -74,19 +71,17 @@ package navalBattle {
             }
             
             abstract class Obstacle {
-                #_type : ObstacleType
-                #_length : int
-                #_width : int
-                +<<create>>Obstacle(t : ObstacleType, length : int, width : int)
+                #_length : Integer
+                #_width : Integer
+                +<<create>>Obstacle(t : ObstacleType, length : Integer, width : Integer)
                 +getObsType() : ObstacleType
-                +getLength() : int
-                +getWidth() : int
+                +getLength() : Integer
+                +getWidth() : Integer
                 +{abstract}hit(offender : Player, pos : Position) : ObstacleType
             }
             
             class Earth extends Obstacle {
-                -_tool : ToolType
-                +<<create>>Earth(length : int, width : int)
+                +<<create>>Earth(length : Integer, width : Integer)
                 +getTool() : ToolType
                 +setTool(tool : ToolType)
                 +hit(offender : Player, pos : Position) : ObstacleType
@@ -104,9 +99,8 @@ package navalBattle {
                 }
                 
                 class Ship extends navalBattle.model.obstacles.Obstacle {
-                    -_shipType : ShipType
-                    -_pv : int
-                    +<<create>>Ship(shipT : ShipType, length : int, width : int)
+                    -_pv : Integer
+                    +<<create>>Ship(shipT : ShipType, length : Integer, width : Integer)
                     +getShipType() : ShipType
                     +hit(offender : Player, pos : Position) : ObstacleType
                     +isDestroyed() : boolean
@@ -125,11 +119,11 @@ package navalBattle {
             package traps {
                 
                 abstract class Trap extends navalBattle.model.obstacles.Obstacle {
-                    +<<create>>Trap(length : int, width : int)
+                    +<<create>>Trap(length : Integer, width : Integer)
                 }
                 
                 class BlackHole extends Trap {
-                    +<<create>>BlackHole(length : int, width : int)
+                    +<<create>>BlackHole(length : Integer, width : Integer)
                     +hit(offender : Player, pos : Position) : ObstacleType
                 }
             }
@@ -150,20 +144,18 @@ package navalBattle {
             }
             
             abstract class Tool {
-                -_type : ToolType
                 #<<create>>Tool(t : ToolType)
                 +getType() : ToolType
                 +{abstract}target(offender : Player, gridVictim : Grid, pos : Position) : TargetReturn
             }
             
             class TargetReturn {
-                -_returnVal : int
-                -_type : TargetType
+                -_returnVal : Integer
                 -_sunk : boolean
                 +<<create>>TargetReturn(type : TargetType)
                 +setReturnVal(val : int)
                 +incrementReturnVal()
-                +getReturnVal() : int
+                +getReturnVal() : Integer
                 +getType() : TargetType
                 +isSunk() : boolean
                 +setSunk(sunk : boolean)
@@ -189,9 +181,6 @@ package navalBattle {
         package players {
             
             abstract class Player {
-                #_grid : Grid
-                #_tools : Dictionary<ToolType, Integer>
-                #_currentTool : Tool
                 +<<create>>Player(g : Grid, tools : Hashtable<ToolType, Integer>)
                 +{abstract}useTool(victim : Player, pos : Position) : boolean
                 +setCurrentTool(tool : Tool)
@@ -201,14 +190,13 @@ package navalBattle {
                 +isDead() : boolean
                 +addGridObserver(obs : GridObserver)
                 +getObsTypePos(p : Position) : ObstacleType
-                +getLengthGrid() : int
-                +getWidthGrid() : int
+                +getLengthGrid() : Integer
+                +getWidthGrid() : Integer
                 +getGrid() : Grid
-                +getNbTool(t : ToolType) : int
+                +getNbTool(t : ToolType) : Integer
             }
             
             class Human extends Player {
-                -_observers : ArrayList<HumanObserver>
                 +<<create>>Human(g : Grid, tools : Hashtable<ToolType, Integer>)
                 +addHumanObs(obs : HumanObserver)
                 +useTool(victim : Player, pos : Position) : boolean
@@ -219,14 +207,13 @@ package navalBattle {
             }
             
             class Computer extends Player {
-                -strat : IaStrategy
                 +<<create>>Computer(g : Grid, tools : Hashtable<ToolType, Integer>, strat : IaStrategy)
                 +useTool(victim : Player, pos : Position) : boolean
             }
             
             Interface HumanObserver {
-                +notifyAddTool(tool : ToolType, newValue : int)
-                +notifyDecrement(oldToolSelected : ToolType, newValue : int, newToolSelected : ToolType)
+                +notifyAddTool(tool : ToolType, newValue : Integer)
+                +notifyDecrement(oldToolSelected : ToolType, newValue : Integer, newToolSelected : ToolType)
             }
             
             '===== IA STRATEGY SUB-PACKAGE =====
@@ -238,25 +225,18 @@ package navalBattle {
                 }
                 
                 class RandStrat implements IaStrategy {
-                    -_available : ArrayList<Position>
-                    -_lastTarget : Position
-                    -rand : Random
-                    +<<create>>RandStrat(gridLength : int, gridWidth : int)
+                    -_rand : Random
+                    +<<create>>RandStrat(gridLength : Integer, gridWidth : Integer)
                     +getTarget() : Position
                     +update(tr : TargetReturn)
                 }
                 
                 class SmartStrat implements IaStrategy {
-                    -_available : ArrayList<Position>
-                    -_poi : ArrayList<Position>
-                    -_bato : ArrayList<Position>
-                    -rand : Random
-                    -_lastTarget : Position
-                    -_firstSuccess : Position
+                    -_rand : Random
                     -_searchVertical : boolean
-                    -_direction : int
+                    -_direction : Integer
                     -_switchedDir : boolean
-                    +<<create>>SmartStrat(gridLength : int, gridWidth : int)
+                    +<<create>>SmartStrat(gridLength : Integer, gridWidth : Integer)
                     +getTarget() : Position
                     +poiAdd(target : Position)
                     +batoProc(tr : TargetReturn)
@@ -276,13 +256,13 @@ package navalBattle {
         Grid *--> "*\n-_observers" GridObserver : > observed by
         
         ' Obstacle relationships
-        Obstacle --> ObstacleType : > _type
-        Earth --> ToolType : > _tool
-        Ship --> ShipType : > _shipType
+        Obstacle o--> ObstacleType : > _type
+        Earth o--> ToolType : > _tool
+        Ship o--> ShipType : > _shipType
         
         ' Tool relationships
-        Tool --> ToolType : > _type
-        TargetReturn --> TargetType : > _type
+        Tool o--> ToolType : > _type
+        TargetReturn o--> TargetType : > _type
         
         ' Player relationships
         Player o--> "1\n#_grid" Grid : > has
@@ -290,7 +270,17 @@ package navalBattle {
         Player o--> "1\n#_currentTool" Tool : > uses
         Human *--> "*\n-_observers" HumanObserver : > observed by
         Computer o--> "1\n-strat" IaStrategy : > uses
-        
+
+        ' RandStrat relationships
+        RandStrat o--> "*\n-_available" Position
+        RandStrat o--> "1\n-_lastTarget" Position
+
+        ' SmartStrat relationship
+        SmartStrat o--> "*\n-_available" Position
+        SmartStrat o--> "*\n-_poi" Position
+        SmartStrat o--> "*\n-_bato" Position
+        SmartStrat o--> "1\n-_lastTarget" Position
+        SmartStrat o--> "1\n-_firstSuccess" Position
     }
     
     '========================================
@@ -300,23 +290,21 @@ package navalBattle {
     package controller {
         
         class GameControllerClassic {
-            -_j1 : Human
-            -_j2 : Computer
             +<<create>>GameControllerClassic()
             +humanAttack(p : Position) : boolean
             +computerAttack()
             +playerSetTool(t : Tool)
-            +getLengthGrid(player : int) : int
-            +getWidthGrid(player : int) : int
-            +getObsTypePos(player : int, p : Position) : ObstacleType
-            +getNbTool(player : int, t : ToolType) : int
-            +setUpGame(gridSize : int, obsRandom : boolean, islandMode : boolean, islandSize : boolean, iaSmart : boolean)
+            +getLengthGrid(player : int) : Integer
+            +getWidthGrid(player : int) : Integer
+            +getObsTypePos(player : Integer, p : Position) : ObstacleType
+            +getNbTool(player : Integer, t : ToolType) : Integer
+            +setUpGame(gridSize : Integer, obsRandom : boolean, islandMode : boolean, islandSize : boolean, iaSmart : boolean)
             -addRandObs(g : Grid)
             +addObsRand(obs : Obstacle)
             +onePlayerLoose() : boolean
-            +whoWin() : int
+            +whoWin() : Integer
             +addShipAtPosition(obs : Obstacle, p : Position, dir : Direction) : boolean
-            +addGridObserver(player : int, obs : GridObserver)
+            +addGridObserver(player : Integer, obs : GridObserver)
             +addHumanObserver(obs : HumanObserver)
         }
         
@@ -334,7 +322,6 @@ package navalBattle {
         class NavalBattleMainView extends JFrame {
             -_layout : CardLayout
             -_root : JPanel
-            -_gc : GameControllerClassic
             +<<create>>NavalBattleMainView(gc : GameControllerClassic)
             +showGame()
             +showConfig()
@@ -342,6 +329,7 @@ package navalBattle {
             +showShipPlacement(gridSize : int)
             +closeApp()
         }
+        NavalBattleMainView *-->"1\n_gc"navalBattle.controller.GameControllerClassic
         
         '===== CONFIG PANEL SUB-PACKAGE =====
         package configPanel {
@@ -352,13 +340,13 @@ package navalBattle {
             
             class ShipPlacementPanel extends JPanel {
                 -_gridCells : JPanel[][]
-                -_currentShip : ShipType
-                -_currentDirection : Direction
-                -_shipsToPlace : List<ShipType>
-                -_gc : GameControllerClassic
-                +<<create>>ShipPlacementPanel(gc : GameControllerClassic, mainFrame : NavalBattleMainView, gridSize : int)
-                -placeShip(row : int, col : int)
+                +<<create>>ShipPlacementPanel(gc : GameControllerClassic, mainFrame : NavalBattleMainView, gridSize : Integer)
+                -placeShip(row : Integer, col : Integer)
             }
+            ShipPlacementPanel o-->"1\n_currentShip" navalBattle.model.obstacles.ship.ShipType
+            ShipPlacementPanel o-->"*\n_shipToPlace" navalBattle.model.obstacles.ship.ShipType
+            ShipPlacementPanel o-->"1\n_currentDirection" navalBattle.model.grid.Direction
+            ShipPlacementPanel *-->"1\n_gc"navalBattle.controller.GameControllerClassic
         }
         
         '===== GAME PANEL SUB-PACKAGE =====
@@ -372,14 +360,14 @@ package navalBattle {
                 -_gridButtons : JButton[][]
                 +<<create>>GridComputerObserverPanel(gc : GameControllerClassic, mainFrame : NavalBattleMainView)
                 +notifyHit(p : Position, result : ObstacleType)
-                +notifySearch(p : Position, result : int)
+                +notifySearch(p : Position, result : Integer)
             }
             
             class GridHumanObserverPanel extends JPanel implements navalBattle.model.grid.GridObserver {
                 -gridCells : JPanel[][]
                 +<<create>>GridHumanObserverPanel(gc : GameControllerClassic)
                 +notifyHit(p : Position, result : ObstacleType)
-                +notifySearch(p : Position, result : int)
+                +notifySearch(p : Position, result : Integer)
             }
             
             class PlayerInfoPanel extends JPanel implements navalBattle.model.grid.GridObserver {
@@ -389,15 +377,15 @@ package navalBattle {
                 -_trapsHitLabel : JLabel
                 -_earthHitLabel : JLabel
                 -_logArea : JTextArea
-                -_waterShots : int
-                -_shipHits : int
-                -_trapsHit : int
-                -_earthHit : int
+                -_waterShots : Integer
+                -_shipHits : Integer
+                -_trapsHit : Integer
+                -_earthHit : Integer
                 +<<create>>PlayerInfoPanel(gc : GameControllerClassic)
                 -createLabel(text : String) : JLabel
                 -appendLog(text : String)
                 +notifyHit(p : Position, result : ObstacleType)
-                +notifySearch(p : Position, result : int)
+                +notifySearch(p : Position, result : Integer)
             }
             
             class ToolPanel extends JPanel implements navalBattle.model.players.HumanObserver {
@@ -410,9 +398,9 @@ package navalBattle {
                 -createRadio(text : String) : JRadioButton
                 -createLabel() : JLabel
                 -createLabel(txt : String) : JLabel
-                -updateTool(tool : ToolType, value : int)
-                +notifyAddTool(tool : ToolType, newValue : int)
-                +notifyDecrement(oldToolSelected : ToolType, newValue : int, newToolSelected : ToolType)
+                -updateTool(tool : ToolType, value : Integer)
+                +notifyAddTool(tool : ToolType, newValue : Integer)
+                +notifyDecrement(oldToolSelected : ToolType, newValue : Integer, newToolSelected : ToolType)
             }
         }
         
@@ -420,7 +408,7 @@ package navalBattle {
         package menuPanel {
             
             class EndPanel extends JPanel {
-                +<<create>>EndPanel(winner : int, mainFrame : NavalBattleMainView)
+                +<<create>>EndPanel(winner : Integer, mainFrame : NavalBattleMainView)
                 -createButton(text : String) : JButton
             }
             
