@@ -14,16 +14,16 @@ public class SmartStrat implements IaStrategy{
 
     /*  ---------- Position Arrays ---------- */
     // Available positions in the grid
-    private ArrayList<Position> _available = new ArrayList<Position>();
+    private final ArrayList<Position> _available = new ArrayList<>();
     // Points of interest for the computer (Where the next boat position might be)
-    private ArrayList<Position> _poi = new ArrayList<Position>();
+    private final ArrayList<Position> _poi = new ArrayList<>();
     // Located boat positions
-    private ArrayList<Position> _bato = new ArrayList<Position>();
+    private final ArrayList<Position> _bato = new ArrayList<>();
 
 
     /*  ---------- Other ---------- */
     // Random integer generator
-    private Random rand = new Random();
+    private final Random _rand = new Random();
     // Last targeted position
     private Position _lastTarget;
     // Position of the first succesful hit
@@ -83,7 +83,7 @@ public class SmartStrat implements IaStrategy{
         }
 
         // Pick randomly instead
-        int i =  rand.nextInt(_available.size());
+        int i =  _rand.nextInt(_available.size());
         this._lastTarget = _available.get(i);
 
         return this._lastTarget;
@@ -98,7 +98,7 @@ public class SmartStrat implements IaStrategy{
         this._poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()+1));
         this._poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()-1));
 
-        ArrayList<Position> unavailable = new ArrayList<Position>();
+        ArrayList<Position> unavailable = new ArrayList<>();
         for (Position pos: this._poi)
             if (!this._available.contains(pos))
                 unavailable.add(pos);
@@ -131,19 +131,15 @@ public class SmartStrat implements IaStrategy{
             Position pos = new Position(_lastTarget.getX(), _lastTarget.getY());
             if (this._searchVertical)
             {
-                pos.addY(this._direction);
-                while (this._bato.contains(pos))
-                {
+                do {
                     pos.addY(this._direction);
-                }
+                } while (this._bato.contains(pos));
             }
             else
             {
-                pos.addX(this._direction);
-                while (this._bato.contains(pos))
-                {
+                do {
                     pos.addX(this._direction);
-                }
+                } while (this._bato.contains(pos));
             }
             if (!this._available.contains(pos))
             {
