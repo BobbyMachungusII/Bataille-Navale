@@ -32,6 +32,16 @@ public class Position {
         );
     }
 
+    public void addX(int i)
+    {
+        this._x += i;
+    }
+
+    public void addY(int i)
+    {
+        this._y += i;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
