@@ -97,13 +97,24 @@ public class GameControllerClassic {
     {
         Hashtable<ToolType,Integer> toolsJ1 = new Hashtable<>();
         toolsJ1.put(ToolType.TORPEDO,-1);
-        toolsJ1.put(ToolType.BOMB,1);
-        toolsJ1.put(ToolType.SONAR,1);
 
         Hashtable<ToolType,Integer> toolsJ2 = new Hashtable<>();
         toolsJ2.put(ToolType.TORPEDO,-1);
-        toolsJ2.put(ToolType.BOMB,1);
-        toolsJ2.put(ToolType.SONAR,1);
+
+        if(islandMode)
+        {
+            toolsJ1.put(ToolType.BOMB,0);
+            toolsJ1.put(ToolType.SONAR,0);
+            toolsJ2.put(ToolType.BOMB,0);
+            toolsJ2.put(ToolType.SONAR,0);
+        }
+        else
+        {
+            toolsJ1.put(ToolType.BOMB,1);
+            toolsJ1.put(ToolType.SONAR,1);
+            toolsJ2.put(ToolType.BOMB,1);
+            toolsJ2.put(ToolType.SONAR,1);
+        }
 
         Grid gridJ1 = new Grid(gridSize, gridSize, islandMode, islandSize);
         Grid gridJ2 = new Grid(gridSize, gridSize, islandMode, islandSize);

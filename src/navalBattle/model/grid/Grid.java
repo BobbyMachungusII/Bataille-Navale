@@ -6,6 +6,7 @@ import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
 import navalBattle.model.players.Player;
 import navalBattle.model.obstacles.ship.Ship;
+import navalBattle.model.tools.ToolType;
 
 import java.util.*;
 import java.util.function.BiFunction;
@@ -151,11 +152,23 @@ public class Grid
         int startY = (int) Math.floor(_width * 0.4);
         int endY   = (int) Math.ceil(_width * 0.8);
 
+        List<Position> islandPositions = new ArrayList<>();
+
         for (int i = startX; i < endX; i++) {
             for (int j = startY; j < endY; j++) {
+                Position p = new Position(i, j);
                 addObs(new Earth(1,1), new Position(i,j), Direction.NORTH);
+                islandPositions.add(p);
             }
         }
+
+        // ===== AJOUT DE 2 TOOLTYPE ALEATOIRES =====
+        Collections.shuffle(islandPositions);
+
+        ToolType[] tools = {ToolType.BOMB,ToolType.SONAR};
+
+        addTool(tools[0], islandPositions.get(0));
+        addTool(tools[1], islandPositions.get(1));
     }
     public void initIsland()
     {
@@ -163,13 +176,32 @@ public class Grid
 
         // position de départ pour centrer l'île
         int startX = (_length / 2) - (islandSize / 2);
-        int startY = (_width / 2) - (islandSize / 2);
+        int startY = (_width  / 2) - (islandSize / 2);
+
+        // Liste des positions de l'île
+        List<Position> islandPositions = new ArrayList<>();
 
         for (int x = startX; x < startX + islandSize; x++) {
             for (int y = startY; y < startY + islandSize; y++) {
-                addObs(new Earth(1, 1), new Position(x+1, y+1), Direction.NORTH);
+
+                Position p = new Position(x + 1, y + 1);
+                addObs(new Earth(1, 1), p, Direction.NORTH);
+                islandPositions.add(p);
             }
         }
+
+        // ===== AJOUT DE 2 TOOLTYPE ALEATOIRES =====
+        Collections.shuffle(islandPositions);
+
+        ToolType[] tools = {ToolType.BOMB,ToolType.SONAR};
+        Random rand = new Random();
+
+        addTool(tools[0], islandPositions.get(0));
+        addTool(tools[1], islandPositions.get(1));
+    }
+    private void addTool(ToolType t, Position islandPosition)
+    {
+        ((Earth)_posObstacle.get(islandPosition)).setTool(t);
     }
     public boolean allShipDead()
     {

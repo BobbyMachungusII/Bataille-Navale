@@ -22,7 +22,7 @@ public class Bomb extends Tool {
 
         for (Position p : target)
         {
-            if(gridVictim.search(p, ObstacleType.EARTH))
+            if(gridVictim.getTypeObsPos(p) == ObstacleType.EARTH)
             {
                 tr.setReturnVal(-1);
                 return tr;
