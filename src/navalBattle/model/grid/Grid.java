@@ -12,7 +12,6 @@ import navalBattle.model.tools.ToolType;
 import java.util.*;
 import java.util.function.BiFunction;
 
-import static java.lang.Math.round;
 
 public class Grid
 {

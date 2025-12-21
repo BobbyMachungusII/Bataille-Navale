@@ -20,8 +20,7 @@ import java.util.Hashtable;
 public class GameControllerClassic {
     private Human _j1;
     private Computer _j2;
-    public GameControllerClassic()
-    {
+    public GameControllerClassic() {
     }
     public boolean humanAttack(Position p)
     {
