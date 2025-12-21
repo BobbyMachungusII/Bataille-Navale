@@ -121,19 +121,33 @@ public class SmartStrat implements IaStrategy{
         _firstSuccess = target;
     }
 
-    /*  ---------- Procedure for POI ---------- */
+    /*  ---------- Procedure for BATO (Boat Tracking) ---------- */
     public void batoProc(TargetReturn tr)
     {
         // If the shot landed
         if (tr.getReturnVal() > 0)
         {
-            Position pos = _lastTarget;
+            // FIX: Check if we've already hit this position before adding it to _bato
+            // This detects when we've looped back to an adjacent boat
+            if (_bato.contains(_lastTarget))
+            {
+                System.out.println("LOOP DETECTED: Hit position already in _bato - adjacent boat found!");
+                // We've encountered an adjacent boat - reset and start tracking the new boat
+                _bato.clear();
+                _poi.clear();
+                this._direction = 1;
+                this._switchedDir = false;
+                // Investigate the new boat
+                poiAdd(_lastTarget);
+                return;
+            }
+
+            Position pos = new Position(_lastTarget.getX(), _lastTarget.getY());
             if (this._searchVertical)
             {
                 pos.addY(this._direction);
                 while (this._bato.contains(pos))
                 {
-                    this._lastTarget.addY(this._direction);
                     pos.addY(this._direction);
                 }
             }
@@ -142,7 +156,6 @@ public class SmartStrat implements IaStrategy{
                 pos.addX(this._direction);
                 while (this._bato.contains(pos))
                 {
-                    this._lastTarget.addX(this._direction);
                     pos.addX(this._direction);
                 }
             }
@@ -168,10 +181,12 @@ public class SmartStrat implements IaStrategy{
             // If the boat is sunk
             if (tr.isSunk())
             {
+                System.out.println("BOAT SUNK: Resetting tracking");
                 // Reset
                 _bato.clear();
                 _poi.clear();
                 this._direction = 1;
+                this._switchedDir = false;
             }
         }
         // If the shot missed
@@ -208,6 +223,12 @@ public class SmartStrat implements IaStrategy{
                 _bato.add(_lastTarget);
                 determineDir();
             }
+            // FIX: If boat sunk immediately (length 1), reset properly
+            else
+            {
+                System.out.println("BOAT SUNK in POI: Small boat destroyed");
+                _poi.clear();
+            }
         }
         _poi.remove(_lastTarget);
     }
@@ -218,7 +239,15 @@ public class SmartStrat implements IaStrategy{
         // If the shot landed
         if (tr.getReturnVal() > 0)
         {
-            poiAdd(_lastTarget);
+            // FIX: If boat sunk immediately (small boat), don't add POI
+            if (!tr.isSunk())
+            {
+                poiAdd(_lastTarget);
+            }
+            else
+            {
+                System.out.println("BOAT SUNK in RAND: Small boat destroyed immediately");
+            }
         }
     }
 
