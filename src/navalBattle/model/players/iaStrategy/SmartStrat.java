@@ -58,7 +58,7 @@ public class SmartStrat implements IaStrategy {
 
         // 2️⃣ Points d'intérêt
         if (!_poi.isEmpty()) {
-            _lastTarget = _poi.remove(0);
+            _lastTarget = _poi.removeFirst();
             return _lastTarget;
         }
 
@@ -71,7 +71,7 @@ public class SmartStrat implements IaStrategy {
 
     private Position findNextBoatTarget() {
 
-        Position base = _bato.get(_bato.size() - 1);
+        Position base = _bato.getLast();
         Position candidate = new Position(base.getX(), base.getY());
 
         for (int i = 0; i < Math.max(_gridLength, _gridWidth); i++) {
