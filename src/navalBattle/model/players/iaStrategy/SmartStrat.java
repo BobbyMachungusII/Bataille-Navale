@@ -7,246 +7,192 @@ import navalBattle.model.tools.TargetType;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class SmartStrat implements IaStrategy{
+public class SmartStrat implements IaStrategy {
 
-    /*  -------------------- Variables -------------------- */
+    /* -------------------- Variables -------------------- */
 
+    private final ArrayList<Position> _available = new ArrayList<>();
+    private final ArrayList<Position> _poi = new ArrayList<>();
+    private final ArrayList<Position> _bato = new ArrayList<>();
 
-    /*  ---------- Position Arrays ---------- */
-    // Available positions in the grid
-    private ArrayList<Position> _available = new ArrayList<Position>();
-    // Points of interest for the computer (Where the next boat position might be)
-    private ArrayList<Position> _poi = new ArrayList<Position>();
-    // Located boat positions
-    private ArrayList<Position> _bato = new ArrayList<Position>();
+    private final Random _rand = new Random();
 
+    private Position _lastTarget = null;
+    private Position _firstSuccess = null;
 
-    /*  ---------- Other ---------- */
-    // Random integer generator
-    private Random rand = new Random();
-    // Last targeted position
-    private Position _lastTarget;
-    // Position of the first succesful hit
-    private Position _firstSuccess;
-    // Whether to search for the boat vertically
-    private boolean _searchVertical;
-    // Direction of the search (+ or -)
+    private boolean _searchVertical = false;
     private int _direction = 1;
-    // Whether the direction has been switched
     private boolean _switchedDir = false;
 
+    private final int _gridLength;
+    private final int _gridWidth;
 
-    /*  -------------------- Functions -------------------- */
+    /* -------------------- Constructor -------------------- */
 
+    public SmartStrat(int gridLength, int gridWidth) {
+        this._gridLength = gridLength;
+        this._gridWidth = gridWidth;
 
-    /*  ---------- Constructor ---------- */
-    public SmartStrat(int gridLenth, int gridWidth){
-        for (int i = 1; i < gridLenth + 1; i++){
-            for(int j = 1; j < gridWidth + 1; j++){
-                _available.add(new Position(i, j));
+        for (int x = 1; x <= gridLength; x++) {
+            for (int y = 1; y <= gridWidth; y++) {
+                _available.add(new Position(x, y));
             }
         }
     }
 
-    /*  ---------- Obtain the next hit target ---------- */
+    /* -------------------- TARGET SELECTION -------------------- */
+
+    @Override
     public Position getTarget() {
-        // Look for Boats first
-        if (!this._bato.isEmpty()) {
-            // If the boat is vertical
-            System.out.println("Bato : " + this._bato.size());
-            this._lastTarget = new  Position(this._bato.getLast().getX(), this._bato.getLast().getY());
-            if (this._searchVertical)
-            {
-                System.out.println("V" + this._direction);
-                while (!this._available.contains(this._lastTarget))
-                {
-                    this._lastTarget.addY(_direction);
-                }
-                // Determine the next position
-            }
 
-            // If the boat is Horizontal
-            else
-            {
-                System.out.println("H" + this._direction);
-                while (!this._available.contains(this._lastTarget))
-                {
-                    this._lastTarget.addX(_direction);
-                }
-                // Determine the next position
-            }
-
-            System.out.println("X = " + _lastTarget.getX());
-            System.out.println("Y = " + _lastTarget.getY());
-            return this._lastTarget;
-        }
-        // Search POI second
-        if (!this._poi.isEmpty())
-        {
-            System.out.println("Poi : " + this._poi.size());
-            System.out.println(_poi.size());
-            this._lastTarget = this._poi.getFirst();
-
-            System.out.println("X = " + _lastTarget.getX());
-            System.out.println("Y = " + _lastTarget.getY());
-            return this._lastTarget;
+        if (_available.isEmpty()) {
+            throw new IllegalStateException("IA bloquée : plus aucune case disponible");
         }
 
-        // Pick randomly instead
-        System.out.println("Rand");
-        int i =  rand.nextInt(_available.size());
-        this._lastTarget = _available.get(i);
+        // 1️⃣ Recherche de bateau en cours
+        if (!_bato.isEmpty()) {
+            Position p = findNextBoatTarget();
+            if (p != null) return p;
+            _bato.clear(); // fallback si bloqué
+        }
 
-        System.out.println("X = " + _lastTarget.getX());
-        System.out.println("Y = " + _lastTarget.getY());
-        return this._lastTarget;
+        // 2️⃣ Points d'intérêt
+        if (!_poi.isEmpty()) {
+            _lastTarget = _poi.remove(0);
+            return _lastTarget;
+        }
+
+        // 3️⃣ Tir aléatoire
+        _lastTarget = _available.get(_rand.nextInt(_available.size()));
+        return _lastTarget;
     }
 
+    /* -------------------- BOAT SEARCH -------------------- */
 
-    /*  ---------- Add Point of Interest ---------- */
-    public void poiAdd(Position target)
-    {
-        this._poi.add(new Position(_lastTarget.getX()+1, _lastTarget.getY()));
-        this._poi.add(new Position(_lastTarget.getX()-1, _lastTarget.getY()));
-        this._poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()+1));
-        this._poi.add(new Position(_lastTarget.getX(), _lastTarget.getY()-1));
+    private Position findNextBoatTarget() {
 
-        ArrayList<Position> unavailable = new ArrayList<Position>();
-        for (Position pos: this._poi)
-            if (!this._available.contains(pos))
-                unavailable.add(pos);
-        for (Position pos: unavailable)
-            _poi.remove(pos);
+        Position base = _bato.get(_bato.size() - 1);
+        Position candidate = new Position(base.getX(), base.getY());
 
-        _firstSuccess = target;
+        for (int i = 0; i < Math.max(_gridLength, _gridWidth); i++) {
+
+            if (_searchVertical) {
+                candidate.addY(_direction);
+            } else {
+                candidate.addX(_direction);
+            }
+
+            if (_available.contains(candidate)) {
+                _lastTarget = candidate;
+                return candidate;
+            }
+
+            if (!isInGrid(candidate)) break;
+        }
+
+        return null;
     }
 
-    /*  ---------- Procedure for POI ---------- */
-    public void batoProc(TargetReturn tr)
-    {
-        // If the shot landed
-        if (tr.getReturnVal() > 0)
-        {
-            _bato.add(_lastTarget);
-        }
-        // If the shot missed
-        else
-        {
-            // If the direction has already switched
-            if (this._switchedDir)
-            {
-                this._searchVertical = !this._searchVertical;
-                _bato.add(_firstSuccess);
-                this._switchedDir = false;
-            }
-            else
-            {
-                // Search in the other direction from the beginning
-                _bato.add(_firstSuccess);
-                if (this._direction == 1) this._direction = -1;
-                else this._direction = 1;
-                this._switchedDir = true;
+    /* -------------------- UPDATE AFTER HIT -------------------- */
+
+    @Override
+    public void update(TargetReturn tr) {
+
+        if (tr.getReturnVal() < 0 || _lastTarget == null) return;
+
+        if (tr.getType() == TargetType.SHOOT) {
+
+            if (!_bato.isEmpty()) {
+                processBato(tr);
+            } else if (!_poi.isEmpty()) {
+                processPoi(tr);
+            } else {
+                processRandom(tr);
             }
         }
 
-        // If the boat is sunk
-        if (tr.isSunk())
-        {
-            // Reset
-            _bato.clear();
-            _poi.clear();
-            this._direction = 1;
-        }
-    }
-
-    /*  ---------- Procedure for POI ---------- */
-    public void poiProc(TargetReturn tr)
-    {
-        // If the shot landed
-        if (tr.getReturnVal() > 0)
-        {
-            // If there is more boat (length > 2)
-            if (!tr.isSunk())
-            {
-                _bato.add(_firstSuccess);
-                _bato.add(_lastTarget);
-                determineDir();
-            }
-        }
-        _poi.remove(_lastTarget);
-    }
-
-    /*  ---------- Procedure for Random Shots ---------- */
-    public void randProc(TargetReturn tr)
-    {
-        // If the shot landed
-        if (tr.getReturnVal() > 0)
-        {
-            poiAdd(_lastTarget);
-        }
-    }
-
-    /*  ---------- Determine the direction for Boat Searching ---------- */
-    public void determineDir()
-    {
-        // If the found boat positons aren't on the same X coordinate
-        if (_bato.get(0).getX() > _bato.get(1).getX())
-        {
-            // Search along the X towards the left
-            this._searchVertical = false;
-            this._direction = -1;
-        }
-        if (_bato.get(0).getX() < _bato.get(1).getX())
-        {
-            // Search along the X towards the Right
-            this._searchVertical = false;
-            this._direction = 1;
-        }
-        if (_bato.get(0).getY() > _bato.get(1).getY())
-        {
-            // Search along the Y towards the left
-            this._searchVertical = true;
-            this._direction = -1;
-        }
-        if (_bato.get(0).getY() < _bato.get(1).getY())
-        {
-            // Search along the Y towards the Right
-            this._searchVertical = true;
-            this._direction = 1;
-        }
-    }
-
-    /*  ---------- Updating the Arrays ---------- */
-    public void update(TargetReturn tr)
-    {
-        // Error detection (Simply ends the func for now)
-        if (tr.getReturnVal() < 0)
-        {
-            return;
-        }
-
-        // Procedure for SHOOT (Torpedo, Bomb)
-        if (tr.getType() == TargetType.SHOOT)
-        {
-            // Priorité pour les bateaux
-            if (!_bato.isEmpty())
-            {
-                batoProc(tr);
-            }
-            else
-            {
-                if (!_poi.isEmpty())
-                {
-                    poiProc(tr);
-                }
-                else
-                {
-                    randProc(tr);
-                }
-            }
-        }
-
-        // Target becomes no longer available
         _available.remove(_lastTarget);
+    }
+
+    /* -------------------- PROCESS METHODS -------------------- */
+
+    private void processRandom(TargetReturn tr) {
+        if (tr.getReturnVal() > 0) {
+            _firstSuccess = _lastTarget;
+            addPoiAround(_lastTarget);
+        }
+    }
+
+    private void processPoi(TargetReturn tr) {
+        if (tr.getReturnVal() > 0) {
+            _bato.add(_firstSuccess);
+            _bato.add(_lastTarget);
+            determineDirection();
+        }
+    }
+
+    private void processBato(TargetReturn tr) {
+
+        if (tr.getReturnVal() > 0) {
+            _bato.add(_lastTarget);
+        } else {
+            if (_switchedDir) {
+                _searchVertical = !_searchVertical;
+                _direction = 1;
+                _switchedDir = false;
+            } else {
+                _direction *= -1;
+                _switchedDir = true;
+            }
+        }
+
+        if (tr.isSunk()) {
+            resetBoatSearch();
+        }
+    }
+
+    /* -------------------- POI MANAGEMENT -------------------- */
+
+    private void addPoiAround(Position p) {
+        addPoiIfValid(new Position(p.getX() + 1, p.getY()));
+        addPoiIfValid(new Position(p.getX() - 1, p.getY()));
+        addPoiIfValid(new Position(p.getX(), p.getY() + 1));
+        addPoiIfValid(new Position(p.getX(), p.getY() - 1));
+    }
+
+    private void addPoiIfValid(Position p) {
+        if (isInGrid(p) && _available.contains(p) && !_poi.contains(p)) {
+            _poi.add(p);
+        }
+    }
+
+    /* -------------------- DIRECTION DETECTION -------------------- */
+
+    private void determineDirection() {
+
+        Position a = _bato.get(0);
+        Position b = _bato.get(1);
+
+        if (a.getX() != b.getX()) {
+            _searchVertical = false;
+            _direction = (b.getX() > a.getX()) ? 1 : -1;
+        } else {
+            _searchVertical = true;
+            _direction = (b.getY() > a.getY()) ? 1 : -1;
+        }
+    }
+
+    /* -------------------- UTILITIES -------------------- */
+
+    private boolean isInGrid(Position p) {
+        return p.getX() >= 1 && p.getX() <= _gridLength
+                && p.getY() >= 1 && p.getY() <= _gridWidth;
+    }
+
+    private void resetBoatSearch() {
+        _bato.clear();
+        _poi.clear();
+        _direction = 1;
+        _switchedDir = false;
     }
 }
