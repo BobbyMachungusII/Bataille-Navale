@@ -53,11 +53,9 @@ public class SmartStrat implements IaStrategy{
         // Look for Boats first
         if (!this._bato.isEmpty()) {
             // If the boat is vertical
-            System.out.println("Bato : " + this._bato.size());
             this._lastTarget = new  Position(this._bato.getLast().getX(), this._bato.getLast().getY());
             if (this._searchVertical)
             {
-                System.out.println("V" + this._direction);
                 while (!this._available.contains(this._lastTarget))
                 {
                     this._lastTarget.addY(_direction);
@@ -68,37 +66,26 @@ public class SmartStrat implements IaStrategy{
             // If the boat is Horizontal
             else
             {
-                System.out.println("H" + this._direction);
                 while (!this._available.contains(this._lastTarget))
                 {
                     this._lastTarget.addX(_direction);
                 }
                 // Determine the next position
             }
-
-            System.out.println("X = " + _lastTarget.getX());
-            System.out.println("Y = " + _lastTarget.getY());
             return this._lastTarget;
         }
         // Search POI second
         if (!this._poi.isEmpty())
         {
-            System.out.println("Poi : " + this._poi.size());
-            System.out.println(_poi.size());
             this._lastTarget = this._poi.getFirst();
 
-            System.out.println("X = " + _lastTarget.getX());
-            System.out.println("Y = " + _lastTarget.getY());
             return this._lastTarget;
         }
 
         // Pick randomly instead
-        System.out.println("Rand");
         int i =  rand.nextInt(_available.size());
         this._lastTarget = _available.get(i);
 
-        System.out.println("X = " + _lastTarget.getX());
-        System.out.println("Y = " + _lastTarget.getY());
         return this._lastTarget;
     }
 
@@ -131,7 +118,6 @@ public class SmartStrat implements IaStrategy{
             // This detects when we've looped back to an adjacent boat
             if (_bato.contains(_lastTarget))
             {
-                System.out.println("LOOP DETECTED: Hit position already in _bato - adjacent boat found!");
                 // We've encountered an adjacent boat - reset and start tracking the new boat
                 _bato.clear();
                 _poi.clear();
@@ -181,7 +167,6 @@ public class SmartStrat implements IaStrategy{
             // If the boat is sunk
             if (tr.isSunk())
             {
-                System.out.println("BOAT SUNK: Resetting tracking");
                 // Reset
                 _bato.clear();
                 _poi.clear();
@@ -226,7 +211,6 @@ public class SmartStrat implements IaStrategy{
             // FIX: If boat sunk immediately (length 1), reset properly
             else
             {
-                System.out.println("BOAT SUNK in POI: Small boat destroyed");
                 _poi.clear();
             }
         }
@@ -243,10 +227,6 @@ public class SmartStrat implements IaStrategy{
             if (!tr.isSunk())
             {
                 poiAdd(_lastTarget);
-            }
-            else
-            {
-                System.out.println("BOAT SUNK in RAND: Small boat destroyed immediately");
             }
         }
     }
