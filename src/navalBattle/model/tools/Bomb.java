@@ -11,7 +11,7 @@ public class Bomb extends Tool {
     public Bomb(){super(ToolType.BOMB);}
 
     public TargetReturn target(Player offender, Grid gridVictim, Position pos) {
-        ArrayList<Position> target = new ArrayList<Position>();
+        ArrayList<Position> target = new ArrayList<>();
         TargetReturn tr = new TargetReturn(TargetType.SHOOT);
 
         target.add(pos);

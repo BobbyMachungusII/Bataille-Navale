@@ -33,7 +33,6 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
                 cell.setBackground(new Color(70, 130, 180));
                 cell.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
-                // ✅ x = colonne, y = ligne
                 Position p = new Position(col + 1, row + 1);
 
                 cell.addActionListener(e -> {
@@ -44,7 +43,6 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
                         mainFrame.showEnd();
                         return;
                     }
-
                     if(isOk)
                     {
                         gc.computerAttack();

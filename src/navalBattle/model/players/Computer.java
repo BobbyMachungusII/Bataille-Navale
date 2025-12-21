@@ -18,7 +18,7 @@ public class Computer extends Player {
     @Override
     public boolean useTool(Player victim, Position pos)
     {
-        if(_grid.haveAllSubMarinDestroy())
+        if(_grid.haveAllSubMarinDestroy() && _tools.get(ToolType.SONAR) != 0)
         {
             boolean end = _currentTool.getType() == ToolType.SONAR;
             decrementTool(ToolType.SONAR);
