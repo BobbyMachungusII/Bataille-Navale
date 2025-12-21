@@ -446,4 +446,19 @@ class Main {
 Main ..> navalBattle.controller.GameControllerClassic : > creates
 Main ..> navalBattle.view.NavalBattleMainView : > creates
 
+'========================================
+'===== CROSS-PACKAGE RELATIONSHIPS =====
+'========================================
+
+' View → Controller relationships (field dependencies)
+navalBattle.view.configPanel.ShipPlacementPanel o--> "1\n-_gc" navalBattle.controller.GameControllerClassic : > uses
+
+' View → Model dependencies
+navalBattle.view.configPanel.ShipPlacementPanel --> navalBattle.model.obstacles.ship.ShipType : > uses
+navalBattle.view.configPanel.ShipPlacementPanel --> navalBattle.model.grid.Direction : > uses
+navalBattle.view.configPanel.ShipPlacementPanel ..> navalBattle.model.obstacles.ship.ShipFactory : > creates via
+navalBattle.view.gamePanel.ToolPanel ..> navalBattle.model.tools.Torpedo : > creates
+navalBattle.view.gamePanel.ToolPanel ..> navalBattle.model.tools.Bomb : > creates
+navalBattle.view.gamePanel.ToolPanel ..> navalBattle.model.tools.Sonar : > creates
+
 @enduml
