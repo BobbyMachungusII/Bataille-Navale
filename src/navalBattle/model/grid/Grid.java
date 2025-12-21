@@ -3,7 +3,7 @@ package navalBattle.model.grid;
 import navalBattle.model.obstacles.Earth;
 import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.obstacles.ship.ShipType;
 import navalBattle.model.players.Player;
 import navalBattle.model.obstacles.ship.Ship;

@@ -6,7 +6,7 @@ import navalBattle.model.tools.*;
 
 import java.util.ArrayList;
 import java.util.Hashtable;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 
 public class Human extends Player{

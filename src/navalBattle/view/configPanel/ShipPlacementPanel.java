@@ -1,11 +1,12 @@
-package navalBattle.view;
+package navalBattle.view.configPanel;
 
 import navalBattle.controller.GameControllerClassic;
 import navalBattle.model.grid.Direction;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.obstacles.ship.ShipFactory;
 import navalBattle.model.obstacles.ship.ShipType;
 import navalBattle.model.obstacles.traps.BlackHole;
+import navalBattle.view.NavalBattleMainView;
 
 import javax.swing.*;
 import java.awt.*;

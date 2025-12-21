@@ -1,6 +1,6 @@
 package navalBattle.model.players;
 
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.iaStrategy.IaStrategy;
 import navalBattle.model.tools.TargetReturn;

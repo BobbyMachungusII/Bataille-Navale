@@ -1,4 +1,4 @@
-package navalBattle.view;
+package navalBattle.view.gamePanel;
 
 import navalBattle.controller.GameControllerClassic;
 import navalBattle.model.players.HumanObserver;

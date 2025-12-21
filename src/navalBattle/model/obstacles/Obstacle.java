@@ -1,5 +1,6 @@
 package navalBattle.model.obstacles;
 
+import navalBattle.model.Position;
 import navalBattle.model.players.Player;
 
 public abstract class Obstacle {

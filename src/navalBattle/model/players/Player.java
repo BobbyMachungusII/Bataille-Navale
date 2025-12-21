@@ -2,7 +2,7 @@ package navalBattle.model.players;
 
 import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.grid.GridObserver;
 import navalBattle.model.tools.ToolType;

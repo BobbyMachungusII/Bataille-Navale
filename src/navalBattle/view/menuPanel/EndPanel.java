@@ -1,4 +1,6 @@
-package navalBattle.view;
+package navalBattle.view.menuPanel;
+
+import navalBattle.view.NavalBattleMainView;
 
 import javax.swing.*;
 import java.awt.*;
