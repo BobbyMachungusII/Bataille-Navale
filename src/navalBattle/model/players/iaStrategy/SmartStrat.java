@@ -127,7 +127,52 @@ public class SmartStrat implements IaStrategy{
         // If the shot landed
         if (tr.getReturnVal() > 0)
         {
-            _bato.add(_lastTarget);
+            Position pos = _lastTarget;
+            if (this._searchVertical)
+            {
+                pos.addY(this._direction);
+                while (this._bato.contains(pos))
+                {
+                    this._lastTarget.addY(this._direction);
+                    pos.addY(this._direction);
+                }
+            }
+            else
+            {
+                pos.addX(this._direction);
+                while (this._bato.contains(pos))
+                {
+                    this._lastTarget.addX(this._direction);
+                    pos.addX(this._direction);
+                }
+            }
+            if (!this._available.contains(pos))
+            {
+                // If the direction has already switched
+                if (this._switchedDir)
+                {
+                    this._searchVertical = !this._searchVertical;
+                    _bato.add(_firstSuccess);
+                    this._switchedDir = false;
+                }
+                else
+                {
+                    // Search in the other direction from the beginning
+                    _bato.add(_firstSuccess);
+                    if (this._direction == 1) this._direction = -1;
+                    else this._direction = 1;
+                    this._switchedDir = true;
+                }
+
+            }
+            // If the boat is sunk
+            if (tr.isSunk())
+            {
+                // Reset
+                _bato.clear();
+                _poi.clear();
+                this._direction = 1;
+            }
         }
         // If the shot missed
         else
@@ -147,15 +192,6 @@ public class SmartStrat implements IaStrategy{
                 else this._direction = 1;
                 this._switchedDir = true;
             }
-        }
-
-        // If the boat is sunk
-        if (tr.isSunk())
-        {
-            // Reset
-            _bato.clear();
-            _poi.clear();
-            this._direction = 1;
         }
     }
 
