@@ -12,9 +12,9 @@ import java.awt.*;
 
 public class NavalBattleMainView extends JFrame {
 
-    private CardLayout layout;
-    private JPanel root;
-    private GameControllerClassic _gc;
+    private final CardLayout _layout;
+    private final JPanel _root;
+    private final GameControllerClassic _gc;
 
     public NavalBattleMainView(GameControllerClassic gc) {
 
@@ -26,11 +26,11 @@ public class NavalBattleMainView extends JFrame {
         // ✅ taille minimale cohérente avec TES panels
         setMinimumSize(new Dimension(1000, 600));
 
-        layout = new CardLayout();
-        root = new JPanel(layout);
+        _layout = new CardLayout();
+        _root = new JPanel(_layout);
 
-        root.add(new MainMenuPanel(this), "MAIN");
-        setContentPane(root);
+        _root.add(new MainMenuPanel(this), "MAIN");
+        setContentPane(_root);
 
         pack();
         setLocationRelativeTo(null);
@@ -38,27 +38,27 @@ public class NavalBattleMainView extends JFrame {
     }
 
     public void showGame() {
-        root.add(new GamePanel(_gc, this), "GAME");
-        layout.show(root, "GAME");
+        _root.add(new GamePanel(_gc, this), "GAME");
+        _layout.show(_root, "GAME");
         pack();
     }
 
     public void showConfig() {
-        root.add(new ConfigPanel(_gc, this), "CONFIG");
-        layout.show(root, "CONFIG");
+        _root.add(new ConfigPanel(_gc, this), "CONFIG");
+        _layout.show(_root, "CONFIG");
         pack();
     }
 
     public void showEnd() {
         int winner = _gc.whoWin();
-        root.add(new EndPanel(winner, this), "END");
-        layout.show(root, "END");
+        _root.add(new EndPanel(winner, this), "END");
+        _layout.show(_root, "END");
         pack();
     }
     public  void showShipPlacement(int gridSize)
     {
-        root.add(new ShipPlacementPanel(_gc, this,gridSize), "PLACEMENT");
-        layout.show(root, "PLACEMENT");
+        _root.add(new ShipPlacementPanel(_gc, this,gridSize), "PLACEMENT");
+        _layout.show(_root, "PLACEMENT");
         pack();
     }
 

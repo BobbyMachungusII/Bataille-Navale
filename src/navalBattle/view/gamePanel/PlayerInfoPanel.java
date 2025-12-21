@@ -10,13 +10,13 @@ import java.awt.*;
 
 public class PlayerInfoPanel extends JPanel implements GridObserver {
 
-    private JLabel _lastHitLabel;
-    private JLabel _waterShotsLabel;
-    private JLabel _shipHitsLabel;
-    private JLabel _trapsHitLabel;
-    private JLabel _earthHitLabel;
+    private final JLabel _lastHitLabel;
+    private final JLabel _waterShotsLabel;
+    private final JLabel _shipHitsLabel;
+    private final JLabel _trapsHitLabel;
+    private final JLabel _earthHitLabel;
 
-    private JTextArea _logArea;
+    private final JTextArea _logArea;
 
     private int _waterShots = 0;
     private int _shipHits = 0;

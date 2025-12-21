@@ -10,7 +10,7 @@ import java.awt.*;
 
 public class GridHumanObserverPanel extends JPanel implements GridObserver {
 
-    private JPanel[][] gridCells; // tableau des cases visuelles
+    private final JPanel[][] gridCells; // tableau des cases visuelles
 
     public GridHumanObserverPanel(GameControllerClassic gc) {
 
@@ -63,6 +63,5 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
 
     @Override
     public void notifySearch(Position p, int result) {
-        return;
     }
 }

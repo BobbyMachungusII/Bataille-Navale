@@ -9,28 +9,18 @@ import navalBattle.model.tools.ToolType;
 import java.util.Hashtable;
 
 public class Computer extends Player {
-    private IaStrategy strat;
+    private final IaStrategy strat;
 
     public Computer(Grid g, Hashtable<ToolType, Integer> tools, IaStrategy strat) {
         super(g, tools);
         this.strat = strat;
     }
-
-    public void useTool(Player victim)
-    {
-        this.useTool(victim, strat.getTarget());
-    }
-
     @Override
     public boolean useTool(Player victim, Position pos)
     {
         if(_grid.haveAllSubMarinDestroy())
         {
-            boolean end = false;
-            if (_currentTool.getType() == ToolType.SONAR)
-            {
-                end = true;
-            }
+            boolean end = _currentTool.getType() == ToolType.SONAR;
             decrementTool(ToolType.SONAR);
             if(end)
             {

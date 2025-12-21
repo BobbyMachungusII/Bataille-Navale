@@ -8,9 +8,9 @@ import java.util.Random;
 
 public class RandStrat implements IaStrategy{
 
-    private ArrayList<Position> _available = new ArrayList<Position>();
+    private final ArrayList<Position> _available = new ArrayList<>();
     private Position _lastTarget;
-    private Random rand = new Random();
+    private final Random rand = new Random();
 
     public RandStrat(int gridLenth, int gridWidth){
         for (int i = 0; i < gridLenth; i++){

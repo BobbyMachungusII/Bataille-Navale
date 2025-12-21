@@ -11,7 +11,7 @@ import java.awt.*;
 
 public class GridComputerObserverPanel extends JPanel implements GridObserver {
 
-    private JButton[][] _gridButtons;
+    private final JButton[][] _gridButtons;
 
     public GridComputerObserverPanel(GameControllerClassic gc, NavalBattleMainView mainFrame) {
 
@@ -37,7 +37,7 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
                 Position p = new Position(col + 1, row + 1);
 
                 cell.addActionListener(e -> {
-                    boolean isOk = false;
+                    boolean isOk;
                     isOk = gc.humanAttack(p);
 
                     if (gc.onePlayerLoose()) {
