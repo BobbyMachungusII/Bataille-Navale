@@ -1,7 +1,7 @@
 package navalBattle.model.tools;
 
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.Player;
 
@@ -22,7 +22,7 @@ public class Bomb extends Tool {
 
         for (Position p : target)
         {
-            if(gridVictim.search(p, ObstacleType.EARTH))
+            if(gridVictim.getTypeObsPos(p) == ObstacleType.EARTH)
             {
                 tr.setReturnVal(-1);
                 return tr;

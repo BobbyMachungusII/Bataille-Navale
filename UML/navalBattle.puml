@@ -43,43 +43,69 @@ package navalBattle
             'ArrayList des position deja visé
             Grid o-->"*\n-_posHit" navalBattle.model.Position : > already hit
 
-            Grid o--->"*\n-_observer" navalBattle.model.grid.GridObserver : > is observed
+            Grid *--->"*\n-_observer" navalBattle.model.grid.GridObserver : > is observed by
         }
-        abstract class Obstacle
+        package obstacles
         {
-            -_length : Integer
-            -_width : Integer
-            +<<create>> Obstacle(buildStart : Position, buildEnd : Position)
-        }
-        Obstacle o-->"1\n_type"ObstacleType : > is
-        Obstacle o-->"1\n_area"Position : > exists in
-        package ship
-        {
-            Enum ShipType
+            abstract class Obstacle
             {
-                AIRCRAFTCARRIER
-                CRUISER
-                DESTROYER
-                SUBMARINE
-                TORPEDO
+                -_length : Integer
+                -_width : Integer
+                +<<create>> Obstacle(buildStart : Position, buildEnd : Position)
             }
-            class Ship extends navalBattle.model.Obstacle
+            Obstacle o-->"1\n_type"ObstacleType : > is
+            Obstacle o-->"1\n_area"Position : > exists in
+
+            class Earth extends navalBattle.model.obstacles.Obstacle
             {
-                -_pv : Integer
-                +<<create>> Ship(shipT : ShipType, length : Integer, direction : Integer)
-                +hit(pos : Integer) : Boolean
-                +getShipType() : ShipType
+                    +<<create>> Earth()
+                    +setTool(Tool : ToolType)
             }
-            Ship o-> "1\n _type" ShipType : > is
+            Earth o--->"0-1\n-_tool"  navalBattle.model.tools.Tool : > can hide tool
+
+            package ship
+            {
+                Enum ShipType
+                {
+                    AIRCRAFTCARRIER
+                    CRUISER
+                    DESTROYER
+                    SUBMARINE
+                    TORPEDO
+                }
+                class Ship extends navalBattle.model.obstacles.Obstacle
+                {
+                    -_pv : Integer
+                    +<<create>> Ship(shipT : ShipType, length : Integer, direction : Integer)
+                    +hit(pos : Integer) : Boolean
+                    +getShipType() : ShipType
+                }
+                Ship o-> "1\n _type" ShipType : > is
+            }
+            package traps
+            {
+                abstract class Trap extends navalBattle.model.obstacles.Obstacle
+                {
+                    +<<create>> Trap()
+                }
+                class BlackHole extends Trap
+                {
+                    +<<create>> BlackHole()
+                }
+                class Tornado extends Trap
+                {
+                    +<<create>> Tornado()
+                }
+            }
         }
-        class Earth extends navalBattle.model.Obstacle
-        {
-                +<<create>> Earth(tool: Tool)
-                +getTool() : Tool
-        }
-        Earth o--->"0-1\n-_tool" tools.Tool : > can hide tool
         package tools
         {
+            Enum ToolType
+            {
+                TORPEDO
+                BOMB
+                SONAR
+            }
             Enum TargetType
             {
                 SHOOT
@@ -89,6 +115,7 @@ package navalBattle
             {
                 +target(offender : Player, grid : Grid, pos : Position) : TargetReturn
             }
+            Tool o--->"1\n_type" navalBattle.model.tools.ToolType : > is
             class Torpedo implements Tool
             {
                 +<<create>> Torpedo()
@@ -110,56 +137,37 @@ package navalBattle
                 +<<create>> ResultShoot(t : TypeAttack, result : Integer)
             }
             TargetReturn o--->"1\n_type" navalBattle.model.tools.TargetType : > has
-            Tool o--->"1\n_returnVal" navalBattle.model.tools.TargetReturn : > returns
-            'class Shovel implements Tool
-            '{
-            '    +<<create>> Shovel()
-            '}
-        }
-        package traps
-        {
-            abstract class Trap extends navalBattle.model.Obstacle
-            {
-                +<<create>> Trap()
-            }
-            class BlackHole extends Trap
-            {
-                +<<create>> BlackHole()
-            }
-            class Tornado extends Trap
-            {
-                +<<create>> Tornado()
-            }
         }
         package player
         {
             abstract class Player
             {
-                +<<create>> Player(gridLength: Integer, gridWidth: Integer, tools: Hashtable<Tool, Integer>, island: Boolean)
-                +useTool(target : Grid, pos : Position)
+                +<<create>> Player(grid : Grid, tools: Hashtable<ToolType, Integer>)
+                +{abstract}useTool(target : Grid, pos : Position)
                 +setCurrentTool(tool : Tool) : Boolean
-                +addTool(tool : Tool)
+                +addTool(tool : ToolType)
                 +getGrid() : Grid
             }
-            Player o--->"1/*\n_tools" navalBattle.model.tools.Tool : > have
+            Player o--->"*\n_tools" navalBattle.model.tools.ToolType : > have
             Player o--->"1\n_currentTool" navalBattle.model.tools.Tool : > use
             Player o-->"1\n_grid"  navalBattle.model.grid.Grid : > have
 
             class Human extends Player
             {
-                +<<create>> Human(gridLength: Integer, gridWidth: Integer, tools: Hashtable<Tool, Integer>, island: Boolean)
+                +<<create>> Human(grid : Grid, tools: Hashtable<ToolType, Integer>)
                 +useTool(target : Grid, pos : Position)
-                +setCurrentTool(tool : Tool) : Boolean
                 +addTool(tool : Tool)
                 +getGrid() : Grid
             }
+            Human *-->"*\n-_observers" HumanObserver : > is observed by
             class Computer extends Player
             {
-                +<<create>> Computer(gridLength: Integer, gridWidth: Integer, tools: Hashtable<Tool, Integer>, island: Boolean)
+                +<<create>> Computer(grid : Grid, tools: Hashtable<ToolType, Integer>, strat : IaStrategy)
                 +useTool(target : Grid, pos : Position)
-                +setCurrentTool(tool : Tool) : Boolean
-                +addTool(tool : Tool)
                 +getGrid() : Grid
+            }
+            Interface HumanObserver
+            {
             }
             package AIStrategy
             {
@@ -180,9 +188,50 @@ package navalBattle
     }
     package View
     {
-        class GridObserverWindow implements navalBattle.model.grid.GridObserver
+        package configPanel
         {
-            +<<create>>GridObserverWindow()
+            class ConfigPanel extends JPanel
+            {
+                +<<create>>ConfigPanel()
+            }
+            class ShipPlacementPanel extends JPanel
+            {
+                +<<create>>ShipPlacementPanel(gc : GameControllerClassic)
+            }
+        }
+        package gamePanel
+        {
+            class GridComputerObserverPanel extends JPanel implements navalBattle.model.grid.GridObserver
+            {
+                +<<create>>GridComputerObserverPanel(gc : GameControllerClassic)
+            }
+            class GridHumanObserverPanel extends JPanel implements navalBattle.model.grid.GridObserver
+            {
+                +<<create>>GridHumanObserverPanel(gc : GameControllerClassic)
+            }
+            class PlayerInfoPanel extends JPanel implements navalBattle.model.grid.GridObserver
+            {
+                +<<create>>PlayerInfoPanel(gc : GameControllerClassic)
+            }
+            class ToolPanel extends JPanel implements navalBattle.model.player.HumanObserver
+            {
+                +<<create>>ToolPanel(gc : GameControllerClassic)
+            }
+            class GamePanel extends JPanel
+            {
+                +<<create>>GamePanel(gc : GameControllerClassic)
+            }
+        }
+        package menuPanel
+        {
+            class EndPanel extends JPanel
+            {
+                +<<create>>EndPanel()
+            }
+            class MainMenuPanel extends JPanel
+            {
+                +<<create>>MainMenuPanel()
+            }
         }
     }
     package Controller
@@ -190,12 +239,9 @@ package navalBattle
         class GameControllerClassic
         {
             +<<create>>GameControllerClassic()
-            +setGame()
-            +turn()
-            -isEnd() : Boolean
         }
-        GameControllerClassic o-->"1\n_player1" navalBattle.model.player.Player : > manage
-        GameControllerClassic o-->"1\n_player2" navalBattle.model.player.Player : > manage
+        GameControllerClassic o-->"1\n_player1" navalBattle.model.player.Human : > manage
+        GameControllerClassic o-->"1\n_player2" navalBattle.model.player.Computer : > manage
     }
 }
 @enduml

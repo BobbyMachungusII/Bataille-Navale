@@ -1,6 +1,11 @@
 package navalBattle.view;
 
 import navalBattle.controller.GameControllerClassic;
+import navalBattle.view.configPanel.ConfigPanel;
+import navalBattle.view.configPanel.ShipPlacementPanel;
+import navalBattle.view.gamePanel.GamePanel;
+import navalBattle.view.menuPanel.EndPanel;
+import navalBattle.view.menuPanel.MainMenuPanel;
 
 import javax.swing.*;
 import java.awt.*;

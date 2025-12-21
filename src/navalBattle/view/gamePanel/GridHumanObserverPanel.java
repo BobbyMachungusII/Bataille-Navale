@@ -1,8 +1,8 @@
-package navalBattle.view;
+package navalBattle.view.gamePanel;
 
 import navalBattle.controller.GameControllerClassic;
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.GridObserver;
 
 import javax.swing.*;
@@ -59,5 +59,10 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
             case EARTH -> cell.setBackground(Color.GREEN);
         }
         cell.setEnabled(false);
+    }
+
+    @Override
+    public void notifySearch(Position p, int result) {
+        return;
     }
 }

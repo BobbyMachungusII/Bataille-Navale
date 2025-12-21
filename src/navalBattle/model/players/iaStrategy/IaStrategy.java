@@ -1,6 +1,6 @@
 package navalBattle.model.players.iaStrategy;
 
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.tools.TargetReturn;
 
 public interface IaStrategy {

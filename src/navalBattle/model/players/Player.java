@@ -2,7 +2,7 @@ package navalBattle.model.players;
 
 import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.grid.GridObserver;
 import navalBattle.model.tools.ToolType;
@@ -39,9 +39,8 @@ public abstract class Player {
             _tools.put(tool, _tools.get(tool) + 1);
         }
     }
-    public void decrementTool()
+    public void decrementTool(ToolType t)
     {
-        ToolType t = _currentTool.getType();
         if(t != ToolType.TORPEDO)
         {
             _tools.put(t, _tools.get(t) - 1);

@@ -6,11 +6,8 @@ import navalBattle.model.tools.*;
 
 import java.util.ArrayList;
 import java.util.Hashtable;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.Grid;
-import navalBattle.model.tools.Tool;
-
-import java.util.Hashtable;
 
 public class Human extends Player{
 
@@ -26,11 +23,25 @@ public class Human extends Player{
     }
     public boolean useTool(Player victim, Position pos)
     {
+        if(_grid.haveAllSubMarinDestroy())
+        {
+            boolean end = false;
+            if (_currentTool.getType() == ToolType.SONAR)
+            {
+                end = true;
+            }
+            decrementTool(ToolType.SONAR);
+            notifyObserverDecrement(ToolType.SONAR);
+            if(end)
+            {
+                return false;
+            }
+        }
         TargetReturn tr = _currentTool.target(this, victim.getGrid(),pos);
         if(tr.getReturnVal() >= 0)
         {
             ToolType oldTool = _currentTool.getType();
-            decrementTool();
+            decrementTool(oldTool);
             notifyObserverDecrement(oldTool);
         }
         return tr.getReturnVal() >= 0;
@@ -47,7 +58,7 @@ public class Human extends Player{
     }
     private void notifyObserverAddTool(ToolType tool)
     {
-        if(tool != ToolType.TORPEDO){
+        if(tool != ToolType.TORPEDO && tool != null){
             for (HumanObserver obs : _observers)
             {
                 obs.notifyAddTool(tool, _tools.get(tool));

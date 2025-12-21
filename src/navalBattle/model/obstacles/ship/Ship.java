@@ -2,7 +2,7 @@ package navalBattle.model.obstacles.ship;
 
 import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.players.Player;
 
 public class Ship extends Obstacle {

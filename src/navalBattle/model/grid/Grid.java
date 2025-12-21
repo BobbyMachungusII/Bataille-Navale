@@ -3,14 +3,15 @@ package navalBattle.model.grid;
 import navalBattle.model.obstacles.Earth;
 import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
+import navalBattle.model.obstacles.ship.ShipType;
 import navalBattle.model.players.Player;
 import navalBattle.model.obstacles.ship.Ship;
+import navalBattle.model.tools.ToolType;
 
 import java.util.*;
 import java.util.function.BiFunction;
 
-import static java.lang.Math.round;
 
 public class Grid
 {
@@ -115,14 +116,35 @@ public class Grid
         return false;
     }
 
-    public boolean search(Position pos, ObstacleType type)
+    public int search(Position pos)
     {
-        if (!this._posHit.contains(pos)) {
-            if (this._posObstacle.containsKey(pos)) {
-                return getTypeObsPos(pos) == type;
+        int cpt = 0;
+
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+
+                Position p = new Position(
+                        pos.getX() + dx,
+                        pos.getY() + dy
+                );
+
+                // sécurité : reste dans la grille
+                if (!fit(p)) {
+                    continue;
+                }
+
+                if (!_posHit.contains(p) &&
+                        _posObstacle.containsKey(p) &&
+                        (getTypeObsPos(p) == ObstacleType.SHIP ||
+                                getTypeObsPos(p) == ObstacleType.TRAP)) {
+
+                    cpt++;
+                }
             }
         }
-        return false;
+
+        notifySearch(pos, cpt);
+        return cpt;
     }
     public ObstacleType getTypeObsPos(Position p)
     {
@@ -143,6 +165,16 @@ public class Grid
             observer.notifyHit(p, result);
         }
     }
+    private void notifySearch(Position p, int result)
+    {
+        if(!fit(p))
+        {
+            return;
+        }
+        for (GridObserver observer : _observers) {
+            observer.notifySearch(p, result);
+        }
+    }
     public void initIslandProp()
     {
         int startX = (int) Math.floor(_length * 0.4);
@@ -151,11 +183,23 @@ public class Grid
         int startY = (int) Math.floor(_width * 0.4);
         int endY   = (int) Math.ceil(_width * 0.8);
 
+        List<Position> islandPositions = new ArrayList<>();
+
         for (int i = startX; i < endX; i++) {
             for (int j = startY; j < endY; j++) {
+                Position p = new Position(i, j);
                 addObs(new Earth(1,1), new Position(i,j), Direction.NORTH);
+                islandPositions.add(p);
             }
         }
+
+        // ===== AJOUT DE 2 TOOLTYPE ALEATOIRES =====
+        Collections.shuffle(islandPositions);
+
+        ToolType[] tools = {ToolType.BOMB,ToolType.SONAR};
+
+        addTool(tools[0], islandPositions.get(0));
+        addTool(tools[1], islandPositions.get(1));
     }
     public void initIsland()
     {
@@ -163,13 +207,32 @@ public class Grid
 
         // position de départ pour centrer l'île
         int startX = (_length / 2) - (islandSize / 2);
-        int startY = (_width / 2) - (islandSize / 2);
+        int startY = (_width  / 2) - (islandSize / 2);
+
+        // Liste des positions de l'île
+        List<Position> islandPositions = new ArrayList<>();
 
         for (int x = startX; x < startX + islandSize; x++) {
             for (int y = startY; y < startY + islandSize; y++) {
-                addObs(new Earth(1, 1), new Position(x, y), Direction.NORTH);
+
+                Position p = new Position(x + 1, y + 1);
+                addObs(new Earth(1, 1), p, Direction.NORTH);
+                islandPositions.add(p);
             }
         }
+
+        // ===== AJOUT DE 2 TOOLTYPE ALEATOIRES =====
+        Collections.shuffle(islandPositions);
+
+        ToolType[] tools = {ToolType.BOMB,ToolType.SONAR};
+        Random rand = new Random();
+
+        addTool(tools[0], islandPositions.get(0));
+        addTool(tools[1], islandPositions.get(1));
+    }
+    private void addTool(ToolType t, Position islandPosition)
+    {
+        ((Earth)_posObstacle.get(islandPosition)).setTool(t);
     }
     public boolean allShipDead()
     {
@@ -215,5 +278,17 @@ public class Grid
                 return Direction.NORTH;
             }
         }
+    }
+    public boolean haveAllSubMarinDestroy()
+    {
+        for (Obstacle obs : _posObstacle.values()) {
+            if (obs.getObsType() == ObstacleType.SHIP &&
+                    ((Ship) obs).getShipType() == ShipType.SUBMARINE &&
+                    !((Ship) obs).isDestroyed()) {
+
+                return false;
+            }
+        }
+        return true;
     }
 }

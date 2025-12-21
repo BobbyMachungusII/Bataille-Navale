@@ -1,9 +1,10 @@
-package navalBattle.view;
+package navalBattle.view.gamePanel;
 
 import navalBattle.controller.GameControllerClassic;
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.grid.GridObserver;
+import navalBattle.view.NavalBattleMainView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -37,16 +38,17 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
 
                 cell.addActionListener(e -> {
                     boolean isOk = false;
-                    while (!isOk) {
-                        isOk = gc.humanAttack(p);
-                    }
+                    isOk = gc.humanAttack(p);
 
                     if (gc.onePlayerLoose()) {
                         mainFrame.showEnd();
                         return;
                     }
 
-                    gc.computerAttack();
+                    if(isOk)
+                    {
+                        gc.computerAttack();
+                    }
 
                     if (gc.onePlayerLoose()) {
                         mainFrame.showEnd();
@@ -72,5 +74,10 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
             case EARTH -> cell.setBackground(Color.GREEN);
         }
         cell.setEnabled(false);
+    }
+    public void notifySearch(Position p, int result)
+    {
+        _gridButtons[p.getY() - 1][p.getX() - 1].setText(String.valueOf(result));
+        JOptionPane.showMessageDialog(this, "Il y a "+result+" cases bateaux autour de cette position");
     }
 }

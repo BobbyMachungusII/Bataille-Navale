@@ -1,6 +1,7 @@
-package navalBattle.view;
+package navalBattle.view.configPanel;
 
 import navalBattle.controller.GameControllerClassic;
+import navalBattle.view.NavalBattleMainView;
 
 import javax.swing.*;
 import java.awt.*;

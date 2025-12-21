@@ -1,7 +1,7 @@
 package navalBattle.model.obstacles.traps;
 
 import navalBattle.model.obstacles.ObstacleType;
-import navalBattle.model.obstacles.Position;
+import navalBattle.model.Position;
 import navalBattle.model.players.Player;
 
 public class BlackHole extends Trap{
