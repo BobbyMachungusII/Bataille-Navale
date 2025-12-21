@@ -6,7 +6,7 @@ import navalBattle.model.Position;
 import navalBattle.model.players.Player;
 
 public class Ship extends Obstacle {
-    private ShipType _shipType;
+    private final ShipType _shipType;
     private int _pv;
     public Ship(ShipType shipT, int length,int witdh)
     {

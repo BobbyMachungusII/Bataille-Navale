@@ -9,13 +9,12 @@ import java.awt.*;
 
 public class ToolPanel extends JPanel implements HumanObserver {
 
-    private JLabel lTorpedo;
-    private JLabel lBomb;
-    private JLabel lSonar;
+    private final JLabel _lBomb;
+    private final JLabel _lSonar;
 
-    private JRadioButton bTorpedo;
-    private JRadioButton bBomb;
-    private JRadioButton bSonar;
+    private final JRadioButton _bTorpedo;
+    private final JRadioButton _bBomb;
+    private final JRadioButton _bSonar;
 
     public ToolPanel(GameControllerClassic gc) {
 
@@ -33,34 +32,34 @@ public class ToolPanel extends JPanel implements HumanObserver {
         ));
 
         // Boutons radio stylés
-        bTorpedo = createRadio("Torpille");
-        bBomb    = createRadio("Bombe");
-        bSonar   = createRadio("Sonar");
+        _bTorpedo = createRadio("Torpille");
+        _bBomb = createRadio("Bombe");
+        _bSonar = createRadio("Sonar");
 
-        bTorpedo.addActionListener(e -> gc.playerSetTool(new Torpedo()));
-        bBomb.addActionListener(e -> gc.playerSetTool(new Bomb()));
-        bSonar.addActionListener(e -> gc.playerSetTool(new Sonar()));
+        _bTorpedo.addActionListener(e -> gc.playerSetTool(new Torpedo()));
+        _bBomb.addActionListener(e -> gc.playerSetTool(new Bomb()));
+        _bSonar.addActionListener(e -> gc.playerSetTool(new Sonar()));
 
         ButtonGroup group = new ButtonGroup();
-        group.add(bTorpedo);
-        group.add(bBomb);
-        group.add(bSonar);
+        group.add(_bTorpedo);
+        group.add(_bBomb);
+        group.add(_bSonar);
 
         // Labels quantité
-        lTorpedo = createLabel("∞");
-        lBomb    = createLabel();
-        lSonar   = createLabel();
+        JLabel lTorpedo = createLabel("∞");
+        _lBomb = createLabel();
+        _lSonar = createLabel();
 
         // Initialisation
         updateTool(ToolType.BOMB,  gc.getNbTool(1, ToolType.BOMB));
         updateTool(ToolType.SONAR, gc.getNbTool(1, ToolType.SONAR));
 
         // Ajout au panel
-        add(bTorpedo); add(lTorpedo);
-        add(bBomb);    add(lBomb);
-        add(bSonar);   add(lSonar);
+        add(_bTorpedo); add(lTorpedo);
+        add(_bBomb);    add(_lBomb);
+        add(_bSonar);   add(_lSonar);
 
-        bTorpedo.doClick();
+        _bTorpedo.doClick();
     }
 
     /* ---------- STYLE ---------- */
@@ -90,12 +89,12 @@ public class ToolPanel extends JPanel implements HumanObserver {
     private void updateTool(ToolType tool, int value) {
         switch (tool) {
             case BOMB -> {
-                lBomb.setText("x " + value);
-                bBomb.setEnabled(value > 0);
+                _lBomb.setText("x " + value);
+                _bBomb.setEnabled(value > 0);
             }
             case SONAR -> {
-                lSonar.setText("x " + value);
-                bSonar.setEnabled(value > 0);
+                _lSonar.setText("x " + value);
+                _bSonar.setEnabled(value > 0);
             }
         }
         repaint();
@@ -111,8 +110,8 @@ public class ToolPanel extends JPanel implements HumanObserver {
         updateTool(oldToolSelected, newValue);
 
         if (oldToolSelected != newToolSelected) {
-            bTorpedo.setSelected(true);
-            bTorpedo.doClick();
+            _bTorpedo.setSelected(true);
+            _bTorpedo.doClick();
         }
     }
 }

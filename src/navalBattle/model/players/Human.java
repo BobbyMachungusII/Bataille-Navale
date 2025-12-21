@@ -11,7 +11,7 @@ import navalBattle.model.grid.Grid;
 
 public class Human extends Player{
 
-    private ArrayList<HumanObserver> _observers;
+    private final ArrayList<HumanObserver> _observers;
     public Human(Grid g, Hashtable<ToolType, Integer> tools)
     {
         super(g, tools);
@@ -25,11 +25,7 @@ public class Human extends Player{
     {
         if(_grid.haveAllSubMarinDestroy())
         {
-            boolean end = false;
-            if (_currentTool.getType() == ToolType.SONAR)
-            {
-                end = true;
-            }
+            boolean end = _currentTool.getType() == ToolType.SONAR;
             decrementTool(ToolType.SONAR);
             notifyObserverDecrement(ToolType.SONAR);
             if(end)

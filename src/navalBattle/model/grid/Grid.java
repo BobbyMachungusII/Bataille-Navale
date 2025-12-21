@@ -15,11 +15,11 @@ import java.util.function.BiFunction;
 
 public class Grid
 {
-    private int _length;
-    private int _width;
-    private HashMap<Position, Obstacle> _posObstacle;
-    private ArrayList<Position> _posHit;
-    private ArrayList<GridObserver> _observers;
+    private final int _length;
+    private final int _width;
+    private final HashMap<Position, Obstacle> _posObstacle;
+    private final ArrayList<Position> _posHit;
+    private final ArrayList<GridObserver> _observers;
 
     public Grid(int length, int width, boolean islandMode, boolean islandSize) {
         this._length = length;
@@ -55,7 +55,6 @@ public class Grid
                 case EAST -> new Position(x + dy, y + dx);
                 case SOUTH -> new Position(x + dx, y + dy);
                 case WEST -> new Position(x - dy, y + dx);
-                default -> pos;
             };
         };
         for (int dx = 0; dx < width; dx++) {
@@ -225,7 +224,6 @@ public class Grid
         Collections.shuffle(islandPositions);
 
         ToolType[] tools = {ToolType.BOMB,ToolType.SONAR};
-        Random rand = new Random();
 
         addTool(tools[0], islandPositions.get(0));
         addTool(tools[1], islandPositions.get(1));
@@ -247,10 +245,7 @@ public class Grid
 
     public boolean shipDead(Position pos)
     {
-        if (_posObstacle.get(pos).getObsType() == ObstacleType.SHIP && !((Ship)_posObstacle.get(pos)).isDestroyed()) {
-            return false;
-        }
-        return true;
+        return _posObstacle.get(pos).getObsType() != ObstacleType.SHIP || ((Ship) _posObstacle.get(pos)).isDestroyed();
     }
 
     public int getLength()

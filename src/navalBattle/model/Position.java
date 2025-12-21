@@ -11,11 +11,6 @@ public class Position {
         this._x = x;
         this._y = y;
     }
-
-    public boolean isSame(Position pos) {
-        return this._x == pos._x && this._y == pos._y;
-    }
-
     public int getX() {
         return this._x;
     }
