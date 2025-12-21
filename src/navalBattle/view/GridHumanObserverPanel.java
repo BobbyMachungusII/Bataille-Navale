@@ -60,4 +60,9 @@ public class GridHumanObserverPanel extends JPanel implements GridObserver {
         }
         cell.setEnabled(false);
     }
+
+    @Override
+    public void notifySearch(Position p, int result) {
+        return;
+    }
 }

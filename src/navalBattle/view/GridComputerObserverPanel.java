@@ -74,4 +74,9 @@ public class GridComputerObserverPanel extends JPanel implements GridObserver {
         }
         cell.setEnabled(false);
     }
+    public void notifySearch(Position p, int result)
+    {
+        _gridButtons[p.getY() - 1][p.getX() - 1].setText(String.valueOf(result));
+        JOptionPane.showMessageDialog(this, "Il y a "+result+" cases bateaux autour de cette position");
+    }
 }

@@ -4,6 +4,7 @@ import navalBattle.model.obstacles.Earth;
 import navalBattle.model.obstacles.Obstacle;
 import navalBattle.model.obstacles.ObstacleType;
 import navalBattle.model.obstacles.Position;
+import navalBattle.model.obstacles.ship.ShipType;
 import navalBattle.model.players.Player;
 import navalBattle.model.obstacles.ship.Ship;
 import navalBattle.model.tools.ToolType;
@@ -116,14 +117,35 @@ public class Grid
         return false;
     }
 
-    public boolean search(Position pos, ObstacleType type)
+    public int search(Position pos)
     {
-        if (!this._posHit.contains(pos)) {
-            if (this._posObstacle.containsKey(pos)) {
-                return getTypeObsPos(pos) == type;
+        int cpt = 0;
+
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+
+                Position p = new Position(
+                        pos.getX() + dx,
+                        pos.getY() + dy
+                );
+
+                // sécurité : reste dans la grille
+                if (!fit(p)) {
+                    continue;
+                }
+
+                if (!_posHit.contains(p) &&
+                        _posObstacle.containsKey(p) &&
+                        (getTypeObsPos(p) == ObstacleType.SHIP ||
+                                getTypeObsPos(p) == ObstacleType.TRAP)) {
+
+                    cpt++;
+                }
             }
         }
-        return false;
+
+        notifySearch(pos, cpt);
+        return cpt;
     }
     public ObstacleType getTypeObsPos(Position p)
     {
@@ -142,6 +164,16 @@ public class Grid
         }
         for (GridObserver observer : _observers) {
             observer.notifyHit(p, result);
+        }
+    }
+    private void notifySearch(Position p, int result)
+    {
+        if(!fit(p))
+        {
+            return;
+        }
+        for (GridObserver observer : _observers) {
+            observer.notifySearch(p, result);
         }
     }
     public void initIslandProp()
@@ -247,5 +279,17 @@ public class Grid
                 return Direction.NORTH;
             }
         }
+    }
+    public boolean haveAllSubMarinDestroy()
+    {
+        for (Obstacle obs : _posObstacle.values()) {
+            if (obs.getObsType() == ObstacleType.SHIP &&
+                    ((Ship) obs).getShipType() == ShipType.SUBMARINE &&
+                    !((Ship) obs).isDestroyed()) {
+
+                return false;
+            }
+        }
+        return true;
     }
 }

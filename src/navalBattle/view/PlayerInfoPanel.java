@@ -72,4 +72,9 @@ public class PlayerInfoPanel extends JPanel implements GridObserver {
         _earthHitLabel = createLabel("Cases terre touchées : "+_earthHit);
         _trapsHitLabel = createLabel("Pièges touchées : "+_trapsHit+" / 1");
     }
+
+    @Override
+    public void notifySearch(Position p, int result) {
+        return;
+    }
 }

@@ -4,7 +4,6 @@ import navalBattle.model.obstacles.Position;
 import navalBattle.model.grid.Grid;
 import navalBattle.model.players.iaStrategy.IaStrategy;
 import navalBattle.model.tools.TargetReturn;
-import navalBattle.model.tools.Tool;
 import navalBattle.model.tools.ToolType;
 
 import java.util.Hashtable;
@@ -25,6 +24,19 @@ public class Computer extends Player {
     @Override
     public boolean useTool(Player victim, Position pos)
     {
+        if(_grid.haveAllSubMarinDestroy())
+        {
+            boolean end = false;
+            if (_currentTool.getType() == ToolType.SONAR)
+            {
+                end = true;
+            }
+            decrementTool(ToolType.SONAR);
+            if(end)
+            {
+                return false;
+            }
+        }
         TargetReturn tr = new TargetReturn(null);
         tr.setReturnVal(-1);
         while (tr.getReturnVal()==-1) {
@@ -32,7 +44,7 @@ public class Computer extends Player {
             tr = _currentTool.target(this, victim.getGrid(), pos);
             strat.update(tr);
         }
-        decrementTool();
+        decrementTool(_currentTool.getType());
         return tr.getReturnVal() >= 0;
     }
 }

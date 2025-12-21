@@ -5,4 +5,5 @@ import navalBattle.model.obstacles.Position;
 
 public interface GridObserver {
     void notifyHit(Position p, ObstacleType result);
+    void notifySearch(Position p, int result);
 }
